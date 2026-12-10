@@ -12,6 +12,7 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - SOCO ESQ / SOCO DIR e CHUTE ESQ / CHUTE DIR.
 - Toque rápido: golpe rápido. **Segure o botão**: golpe forte (o botão acende e o golpe sai sozinho).
 - ESPECIAL: o próprio botão vai enchendo; quando completa, pulsa.
+- PROVOCAR: o lutador solta uma frase ("Vem pra cima!", "Tu não falou que tu era o bonzão?"...), enche um pouco o especial, mas fica aberto pra levar golpe por um instante.
 
 ## Regras
 - **Fôlego:** golpes, avanço e esquiva gastam (correr não). Volta sozinho quando você para de atacar. Tronco machucado diminui o fôlego máximo.
@@ -26,5 +27,14 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - **Destro ou canhoto** (no vestiário): golpes do lado forte dão 10% a mais de dano.
 - Luta de 99 segundos. Se o tempo acabar, ganha quem tiver mais vida somando as partes.
 
+## Nocaute e levantar
+- Cabeça ou tronco zerados derrubam o lutador. Aparece uma barra com uma faixa verde: toque LEVANTA! quando a marca passar na faixa.
+- São 3 tentativas e 10 segundos. Levantando, recupera 30% do que perdeu (membro quebrado continua quebrado).
+- Cada vez que cai de novo, a faixa fica menor e a marca mais rápida.
+
+## Visual
+- Membro inutilizado aparece quebrado (braço pendurado, rachadura) e fica preto com X no bonequinho.
+- Hematomas, olho inchado e corte aparecem conforme apanha. Plateia em volta, câmera que aproxima nos golpes fortes e no nocaute, partículas, 4 cenários sorteados, entrada dos lutadores e tela de vitória.
+
 ## No PC
-A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · Esc pausa
+A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · T provoca · Espaço levanta · Esc pausa
