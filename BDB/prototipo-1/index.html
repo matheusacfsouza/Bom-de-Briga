@@ -71,6 +71,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bKE{right:calc(100px + env(safe-area-inset-right));bottom:16px;width:74px;height:74px;background:rgba(224,122,46,.5)}
 #bKD{right:calc(16px + env(safe-area-inset-right));bottom:16px;width:74px;height:74px;background:rgba(224,122,46,.5)}
 .cb.charge{box-shadow:0 0 0 4px #ffcf3a,0 0 18px #ff8a2a;background:rgba(255,140,40,.75)}
+#bGu{right:calc(190px + env(safe-area-inset-right));bottom:140px;width:58px;height:58px;font-size:10px;background:rgba(90,160,255,.4)}
+.cb.locked{opacity:.35;filter:grayscale(1)}
+.cb.locked::after{content:'✕';position:absolute;font-size:44px;color:#e03a2a;text-shadow:none}
 #bSp{--p:0%;right:calc(184px + env(safe-area-inset-right));bottom:58px;width:70px;height:70px;font-size:11px;color:#fff;background:conic-gradient(rgba(255,106,58,.85) var(--p),rgba(40,36,50,.6) 0)}
 #bSp.ready{background:#ff6a3a;animation:pulse2 .7s infinite alternate}
 @keyframes pulse2{to{transform:scale(1.1)}}
@@ -100,6 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="cb kick" id="bKE">CHUTE<br>ESQ</button>
   <button class="cb kick" id="bKD">CHUTE<br>DIR</button>
   <button class="cb" id="bSp">ESPECIAL</button>
+  <button class="cb" id="bGu">TROCAR<br>GUARDA</button>
 </div>
 <div class="scr" id="menu">
   <div class="logo">BOM DE<br>BRIGA</div>
@@ -134,7 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-160512'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261210-162330'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -247,7 +251,8 @@ const PPOSE = { p0: [['jabW', 'jabA'], ['crossW', 'crossA']], p1: [['fHookW', 'f
 const SPECIAL = { special: true, dur: 1.35, reach: 265, cost: 0, hits: [
   { t: .3, dmg: 10, hs: .45, kb: 30, p: 'jabA', part: 'cabeca' }, { t: .52, dmg: 10, hs: .45, kb: 30, p: 'crossA', part: 'cabeca' },
   { t: .76, dmg: 14, hs: .5, kb: 40, p: 'kickA', part: 'tronco' }, { t: 1.02, dmg: 26, hs: 1, kb: 560, p: 'fHookA', part: 'cabeca' }] };
-const PARTS = ['cabeca', 'tronco', 'pernaE', 'pernaD'], PNAME = { cabeca: 'CABEÇA', tronco: 'TRONCO', pernaE: 'PERNA ESQ', pernaD: 'PERNA DIR' }, PMAX = { cabeca: 120, tronco: 150, pernaE: 80, pernaD: 80 };
+const PARTS = ['cabeca', 'tronco', 'bracoE', 'bracoD', 'pernaE', 'pernaD'], PNAME = { cabeca: 'CABEÇA', tronco: 'TRONCO', bracoE: 'BRAÇO ESQ', bracoD: 'BRAÇO DIR', pernaE: 'PERNA ESQ', pernaD: 'PERNA DIR' }, PMAX = { cabeca: 120, tronco: 150, bracoE: 70, bracoD: 70, pernaE: 80, pernaD: 80 };
+const limbOf = (kind, side) => (kind === 'p' ? 'braco' : 'perna') + (side === 'L' ? 'E' : 'D');
 function mkAtk(f, kind, side, strong) {
   const key = kind + (strong ? 1 : 0), b = BASE[key], front = side === f.lead, pp = PPOSE[key][front ? 0 : 1];
   const dmg = Math.round(b.dmg[front ? 0 : 1] * (side === f.dom ? 1.1 : 1) * 10) / 10;
@@ -287,12 +292,18 @@ function costOf(act) { return act.a === 'atk' ? BASE[act.kind + (act.strong ? 1 
 function request(f, act) {
   if (f.st === 'ko' || mode !== 'fight' || endT > 0) return;
   if (act.a === 'special' && f.sp < 100) return;
+  if (act.a === 'atk' && f.parts[limbOf(act.kind, act.side)] <= 0) { if (!f.ai) pop(W * .25, H * .34, PNAME[limbOf(act.kind, act.side)] + ' FORA', '#ff8a6a', .7, 26, true); return; }
   if ((act.a === 'dash' || act.a === 'dodge') && f.legsOut) { if (!f.ai) pop(W * .25, H * .34, 'PERNAS BAMBAS', '#ff8a6a', .7, 26, true); return; }
   if (f.st === 'attack' && f.atk && !f.atk.special && !f.atk.strong && act.a === 'atk' && f.t >= f.atk.st) { f.queued = act; return; }
   if (busy(f)) { f.buf = act; f.bufT = .22; return; }
   doAct(f, act);
 }
+function switchGuard(f) {
+  f.lead = f.lead === 'L' ? 'R' : 'L'; setSt(f, 'dash'); f.vx = 0; f.t = .08;
+  if (!f.ai) pop(W * .25, H * .34, 'GUARDA ' + (f.lead === 'L' ? 'ESQ' : 'DIR') + ' NA FRENTE', '#cfe8ff', .7, 24, true);
+}
 function doAct(f, act) {
+  if (act.a === 'guard') { switchGuard(f); return true; }
   const c = costOf(act);
   if (f.stam < c) { if (!f.ai && f.lowT <= 0) { pop(W * .25, H * .34, 'SEM FÔLEGO', '#5ad1ff', .7, 28, true); f.lowT = .8; } return false; }
   f.stam -= c; if (c) f.restT = 0;
@@ -310,7 +321,9 @@ function foe(f) { return f === P ? E : P; }
 function popAt(f) { return f.face > 0 ? W * .2 : W * .8; }
 function hurtPart(def, part, dmg) {
   if (part === 'pernas') part = def.lead === 'L' ? 'pernaE' : 'pernaD'; // chute baixo pega a perna da frente
+  const before = def.parts[part];
   def.parts[part] = Math.max(0, def.parts[part] - dmg);
+  if (before > 0 && def.parts[part] <= 0 && part !== 'cabeca' && part !== 'tronco') pop(popAt(def), H * .46, PNAME[part] + ' FORA!', '#ff8a6a', 1.2, 30);
   if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .4, 'PERNAS BAMBAS!', '#ff8a6a', 1.2, 34); }
   def.stam = Math.min(def.stam, stamMax(def));
 }
@@ -322,7 +335,8 @@ function resolveHit(att, def, h, special) {
   if (def.st === 'dodge' && def.t < .24) { pop(popAt(def), H * .34, 'ESQUIVOU!', '#7fd4ff', .8, 30); def.stats.dodges++; return; }
   const dir = Math.sign(def.x - att.x) || -def.face;
   const sx = (att.x + def.x) / 2 + att.face * 20, sy = h.part === 'pernas' ? -70 : h.part === 'tronco' ? -185 : -262;
-  if (blocking(def) && h.part !== 'pernas') {
+  const guardArm = def.lead === 'L' ? 'bracoE' : 'bracoD';
+  if (blocking(def) && h.part !== 'pernas' && def.parts[guardArm] > 0) {
     if (!special && def.parryT < .15) {
       setSt(att, 'stun'); att.stunT = .9; att.atk = null; att.queued = null; def.sp = Math.min(100, def.sp + 10); def.stats.parries++;
       pop(popAt(def), H * .34, 'PARRY!', '#ffcf3a', 1, 40); sfx('block'); hitstop = .12; spark(sx, sy, '#ffcf3a', 1.3); return;
@@ -330,6 +344,7 @@ function resolveHit(att, def, h, special) {
     const drain = h.dmg * (h.strong ? 1.7 : special ? 1.2 : .9) * (def.legsOut ? 1.5 : 1);
     const chip = special ? h.dmg * .3 : h.strong ? h.dmg * .12 : 0;
     if (chip) hurtPart(def, h.part, chip);
+    hurtPart(def, guardArm, h.dmg * (h.strong ? .6 : special ? .5 : .4));
     def.stam -= drain; def.restT = 0;
     att.sp = Math.min(100, att.sp + 2); def.sp = Math.min(100, def.sp + 3);
     sfx('block'); hitstop = .04; spark(sx, sy, '#cfe8ff', .7);
@@ -370,9 +385,8 @@ function updFighter(f, dt) {
   if (f.bufT > 0) { f.bufT -= dt; if (f.bufT <= 0) f.buf = null; }
   // fôlego
   const sm = stamMax(f);
-  if (f.st === 'run') { f.stam = Math.max(0, f.stam - 14 * dt); f.restT = 0; }
-  else if (f.restT > .5 && f.st !== 'attack' && f.st !== 'ko') {
-    const rate = f.st === 'idle' ? 30 : f.st === 'walk' ? 22 : f.st === 'blockstun' ? 0 : 12;
+  if (f.restT > .5 && f.st !== 'attack' && f.st !== 'ko') {
+    const rate = f.st === 'idle' ? 30 : f.st === 'walk' || f.st === 'run' ? 22 : f.st === 'blockstun' ? 0 : 12;
     f.stam = Math.min(sm, f.stam + rate * dt);
   }
   let tgt = POSE.block, rate = 18;
@@ -381,7 +395,7 @@ function updFighter(f, dt) {
       if (f.buf) { const b = f.buf; f.buf = null; if (doAct(f, b)) break; }
       const mv = f.move;
       if (mv) {
-        const run = f.runHeld && f.stam > 2 && !f.legsOut;
+        const run = f.runHeld && !f.legsOut;
         const spd = (mv > 0 ? 170 : 145) * (run ? 2 : 1) * (f.legsOut ? .5 : 1);
         if (f.st !== (run ? 'run' : 'walk')) { f.st = run ? 'run' : 'walk'; }
         f.x += f.face * mv * spd * dt; f.walk += dt * (run ? 16 : 9) * mv;
@@ -467,13 +481,17 @@ function updAI(f, dt) {
   else br.hold = rnd(.4, 1);
 }
 function atkAI(f) {
-  const br = f.brain, r = Math.random(), side = () => (Math.random() < .5 ? 'L' : 'R');
+  const br = f.brain, r = Math.random();
+  const ok = (k, sd) => f.parts[limbOf(k, sd)] > 0;
+  const side = (k) => { const a = Math.random() < .5 ? 'L' : 'R', b = a === 'L' ? 'R' : 'L'; return ok(k || 'p', a) ? a : b; };
+  if (f.parts[f.lead === 'L' ? 'bracoE' : 'bracoD'] < PMAX.bracoE * .3 && f.parts[f.lead === 'L' ? 'bracoD' : 'bracoE'] > PMAX.bracoE * .4 && Math.random() < .5) { request(f, { a: 'guard' }); return; }
   if (r < .55) {
     const n = 1 + Math.floor(Math.random() * 3), seq = []; let s = side();
-    for (let i = 0; i < n; i++) { seq.push({ kind: i === n - 1 && i > 0 && Math.random() < .4 ? 'k' : 'p', side: s, strong: false }); s = s === 'L' ? 'R' : 'L'; }
+    for (let i = 0; i < n; i++) { const k = i === n - 1 && i > 0 && Math.random() < .4 ? 'k' : 'p'; if (ok(k, s)) seq.push({ kind: k, side: s, strong: false }); s = s === 'L' ? 'R' : 'L'; }
+    if (!seq.length) return;
     br.chain = seq.slice(1); request(f, { a: 'atk', ...seq[0] });
-  } else if (r < .75) request(f, { a: 'atk', kind: 'k', side: side(), strong: false });
-  else request(f, { a: 'atk', kind: Math.random() < .5 ? 'p' : 'k', side: side(), strong: true });
+  } else if (r < .75) request(f, { a: 'atk', kind: 'k', side: side('k'), strong: false });
+  else { const k = Math.random() < .5 ? 'p' : 'k'; request(f, { a: 'atk', kind: k, side: side(k), strong: true }); }
 }
 
 // ================= controles =================
@@ -507,6 +525,7 @@ for (const id in ATKB) {
   const end = () => { const p = press[id]; if (!p) return; delete press[id]; b.classList.remove('on', 'charge'); if (!p.fired && inFight()) request(P, { a: 'atk', kind: d.kind, side: d.side, strong: false }); };
   b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end);
 }
+$('bGu').addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); if (inFight()) request(P, { a: 'guard' }); });
 $('bSp').addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); if (inFight()) request(P, { a: 'special' }); });
 function pollInput() {
   const now = performance.now();
@@ -535,6 +554,7 @@ addEventListener('keydown', (e) => {
   if (!inFight()) return;
   for (const id in ATKB) if (ATKB[id].key === k) press[id] = { t0: performance.now(), fired: false, key: true };
   if (k === 'u' || k === 'i') request(P, { a: 'special' });
+  if (k === 'g') request(P, { a: 'guard' });
 });
 addEventListener('keyup', (e) => {
   const k = e.key.toLowerCase(); keys.delete(k);
@@ -641,13 +661,13 @@ function drawHead(o, x, y, rot, scale, hurt) {
 }
 
 // ================= visual pintado (teste): peças de imagem presas no esqueleto =================
-const PA = { braco: { top: [.569, .049], bot: [.608, .953] }, antebraco: { top: [.8, .067], bot: [.181, .938] },
+const PA = { tronco_cabeca: { top: [.436, .3016], bot: [.71, .9732] }, braco: { top: [.569, .049], bot: [.608, .953] }, antebraco: { top: [.8, .067], bot: [.181, .938] },
   coxa: { top: [.657, .043], bot: [.406, .958] }, canela: { top: [.745, .032], bot: [.495, .946] }, tronco: { top: [.436, .061], bot: [.71, .964] } };
 const PIMG = {}; let pupN = 0;
-['cabeca', 'tronco', 'braco', 'antebraco', 'coxa', 'canela', 'pe'].forEach((n, i, arr) => {
+['tronco_cabeca', 'braco', 'antebraco', 'coxa', 'canela', 'pe'].forEach((n, i, arr) => {
   const im = new Image(); im.onload = () => { pupN++; }; im.src = 'pecas/' + n + '.webp?v=' + APP_VER; PIMG[n] = im;
 });
-const pupReady = () => pupN >= 7;
+const pupReady = () => pupN >= 6;
 function bone(img, pa, pb, A, B, wpx, W) {
   const ax = pa[0] * img.width, ay = pa[1] * img.height, bx = pb[0] * img.width, by = pb[1] * img.height;
   // comprimento = osso do esqueleto; largura = medida anatômica (W), independente da imagem
@@ -677,12 +697,9 @@ function drawPuppet(f, s, gl, far, near) {
     dim(false); if (gl === k) glowAt(hx, hy);
   };
   arm(far[0], true); leg(far[1], true);
-  bone(PIMG.tronco, PA.tronco.bot, PA.tronco.top, [4, s.hipY + 10], [s.sx + 2, s.sy - 6], 165, 50);
+  // tronco e cabeça numa peça só (os golpes continuam separando cabeça e tronco)
+  bone(PIMG.tronco_cabeca, PA.tronco_cabeca.bot, PA.tronco_cabeca.top, [4, s.hipY + 10], [s.sx + 2, s.sy - 6], 165, 50);
   leg(near[1], false);
-  const ch = PIMG.cabeca, hh = 50, hw = hh * ch.width / ch.height;
-  ctx.save(); ctx.translate(s.sx + 2, s.sy + 2); ctx.rotate(s.hr * .8 - s.tr); ctx.rotate(s.tr);
-  if (f.st === 'hit' || f.st === 'ko') ctx.rotate(-.15);
-  ctx.drawImage(ch, -.501 * hw, -.991 * hh, hw, hh); ctx.restore();
   arm(near[0], false);
 }
 function drawFighter(f, x, scale) {
@@ -766,14 +783,17 @@ function drawBGDrawn(cx) {
 
 // ================= HUD =================
 function miniBody(cx, y, f, left) {
+  // de frente: o lado direito do lutador fica à esquerda de quem olha
   const c = (p) => partCol(f.parts[p] / PMAX[p]);
-  ctx.save(); ctx.translate(cx, y); ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 1.5;
+  ctx.save(); ctx.translate(cx, y); ctx.scale(1.5, 1.5); ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 1.2;
   const box = (x, yy, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, yy, w, h); ctx.strokeRect(x, yy, w, h); };
-  ctx.fillStyle = c('cabeca'); ctx.beginPath(); ctx.arc(0, 4, 4.5, 0, 7); ctx.fill(); ctx.stroke();
-  box(-6, 10, 12, 14, c('tronco')); box(-10, 11, 3.5, 11, c('tronco')); box(6.5, 11, 3.5, 11, c('tronco'));
-  const lE = c('pernaE'), lD = c('pernaD'); box(-6, 25, 5, 15, left ? lE : lD); box(1, 25, 5, 15, left ? lD : lE);
-  ctx.font = 'bold 8px Trebuchet MS, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(f.ai ? 'CPU' : 'VOCÊ', 0, 50);
+  ctx.fillStyle = c('cabeca'); ctx.beginPath(); ctx.arc(0, 5, 5, 0, 7); ctx.fill(); ctx.stroke();
+  box(-7, 11, 14, 16, c('tronco'));
+  box(-12, 11, 4, 15, c('bracoD')); box(8, 11, 4, 15, c('bracoE'));
+  box(-7, 28, 6, 18, c('pernaD')); box(1, 28, 6, 18, c('pernaE'));
+  if (f.lead) { ctx.fillStyle = '#fff'; const gx = f.lead === 'L' ? 10 : -10; ctx.beginPath(); ctx.moveTo(gx - 2, 8); ctx.lineTo(gx + 2, 8); ctx.lineTo(gx, 5); ctx.fill(); }
   ctx.restore();
+  ctx.font = 'bold 9px Trebuchet MS, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(f.ai ? 'CPU' : 'VOCÊ', cx, y + 80);
 }
 function partCol(k) { return k > .6 ? '#3fd16a' : k > .3 ? '#ffcf3a' : '#e03a2a'; }
 function drawHUD() {
@@ -793,27 +813,13 @@ function drawHUD() {
     if (left) ctx.fillRect(x0, fy, bw * f.stam / 100, fh); else ctx.fillRect(x0 + bw * (1 - f.stam / 100), fy, bw * f.stam / 100, fh);
     ctx.font = 'bold 9px Trebuchet MS, sans-serif'; ctx.fillStyle = '#120c08'; ctx.textAlign = left ? 'right' : 'left';
     ctx.fillText('FÔLEGO', left ? x0 + bw - 4 : x0 + 4, fy + 9);
-    // partes do corpo, uma barrinha por linha
-    const rw = 64;
-    PARTS.forEach((pt, i) => {
-      const y = fy + fh + 6 + i * 13, k = f.parts[pt] / PMAX[pt];
-      f.show[pt] = Math.max(f.parts[pt], f.show[pt] - 40 / 60);
-      const ks = f.show[pt] / PMAX[pt];
-      const bx = left ? x0 + bw - 70 - rw : x0 + 70;
-      ctx.fillStyle = 'rgba(10,8,16,.8)'; ctx.fillRect(bx - 1, y - 1, rw + 2, 7);
-      ctx.fillStyle = '#fff'; ctx.fillRect(bx, y, rw * ks, 5);
-      ctx.fillStyle = partCol(k); ctx.fillRect(bx, y, rw * k, 5);
-      ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.textAlign = left ? 'right' : 'left';
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(PNAME[pt], left ? x0 + bw : x0, y + 6);
-      ctx.fillStyle = '#fff'; ctx.fillText(PNAME[pt], left ? x0 + bw : x0, y + 6);
-    });
     // bonequinho com o estado de cada parte
-    miniBody(left ? 34 : W - 34, top + 58, f, left);
+    miniBody(left ? x0 + 34 : x0 + bw - 34, top + 36, f, left);
     // retrato
     const px = left ? 34 : W - 34;
     ctx.fillStyle = '#2b2536'; ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, top + 26, 24, 0, 7); ctx.fill(); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.arc(px, top + 26, 22, 0, 7); ctx.clip(); ctx.translate(px, top + 30); ctx.scale(left ? .78 : -.78, .78); drawHead(f.outfit, 0, 0, 0, 0, f.st === 'hit' || f.st === 'ko'); ctx.restore();
-    if (f.legsOut) { ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.fillStyle = '#ff8a6a'; ctx.textAlign = 'center'; ctx.fillText('PERNAS BAMBAS', px, top + 118); }
+    if (f.legsOut) { ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.fillStyle = '#ff8a6a'; ctx.textAlign = 'center'; ctx.fillText('PERNAS BAMBAS', left ? x0 + 34 : x0 + bw - 34, top + 120); }
   }
   ctx.textAlign = 'center'; ctx.font = 'bold 22px Bangers, Impact, sans-serif'; ctx.fillStyle = fightT < 10 ? '#ff6a3a' : '#fff'; ctx.fillText(Math.ceil(fightT), W / 2, 74);
   for (const p of pops) {
@@ -859,6 +865,7 @@ function update(dt) {
   if (shake > 0) shake = Math.max(0, shake - dt * 40);
   if (endT <= 0) { fightT -= gdt; if (fightT <= 0) { fightT = 0; timeUp(); } }
   else { endT -= dt; if (endT <= 0) finish(); }
+  for (const id in ATKB) $(id).classList.toggle('locked', P.parts[limbOf(ATKB[id].kind, ATKB[id].side)] <= 0);
   const sp = $('bSp'); sp.style.setProperty('--p', P.sp + '%'); sp.classList.toggle('ready', P.sp >= 100 && endT <= 0);
 }
 const total = (f) => PARTS.reduce((s, p) => s + f.parts[p] / PMAX[p], 0);

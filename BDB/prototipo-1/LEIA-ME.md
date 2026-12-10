@@ -14,9 +14,11 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - ESPECIAL: o próprio botão vai enchendo; quando completa, pulsa.
 
 ## Regras
-- **Fôlego:** todo golpe, avanço, esquiva e corrida gasta. Volta sozinho quando você para de atacar. Sem fôlego, não dá golpe.
+- **Fôlego:** golpes, avanço e esquiva gastam (correr não). Volta sozinho quando você para de atacar. Tronco machucado diminui o fôlego máximo.
 - **Defesa:** ficar parado defende cabeça e tronco, mas não as pernas (chute baixo sempre entra, a não ser com esquiva). Golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
-- **Vida por partes:** cabeça, tronco, perna esquerda e perna direita (chute baixo acerta a perna da frente). Fôlego em cima, uma barrinha por parte e um bonequinho colorido com o estado de cada parte.
+- **Vida por partes:** cabeça, tronco, braço esq, braço dir, perna esq e perna dir, mostradas no bonequinho colorido embaixo do fôlego.
+  - Braço ou perna zerados: o botão daquele golpe trava.
+  - Defender machuca o braço da frente da guarda. Use TROCAR GUARDA pra pôr o outro braço na frente. Com o braço da frente zerado, não dá pra defender.
   - Soco (rápido ou forte) → cabeça. Chute rápido → pernas. Chute forte → tronco.
   - Cabeça ou tronco zerados: nocaute. Pernas zeradas: fica lento e não corre, avança nem esquiva.
   - Tronco machucado diminui o fôlego máximo.
@@ -24,4 +26,4 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - Luta de 99 segundos. Se o tempo acabar, ganha quem tiver mais vida somando as partes.
 
 ## No PC
-A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · Esc pausa
+A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · G troca a guarda · Esc pausa
