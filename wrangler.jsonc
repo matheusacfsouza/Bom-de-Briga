@@ -1,0 +1,8 @@
+{
+  // Publica a pasta do protótipo como site estático no Cloudflare.
+  "name": "bom-de-briga",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./BDB/prototipo-1"
+  }
+}
