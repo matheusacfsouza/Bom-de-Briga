@@ -15,7 +15,7 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
 ## Regras
 - **Fôlego:** todo golpe, avanço, esquiva e corrida gasta. Volta sozinho quando você para de atacar. Sem fôlego, não dá golpe.
-- **Defesa:** golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
+- **Defesa:** ficar parado defende cabeça e tronco, mas não as pernas (chute baixo sempre entra, a não ser com esquiva). Golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
 - **Vida por partes:** cabeça, tronco e pernas.
   - Soco (rápido ou forte) → cabeça. Chute rápido → pernas. Chute forte → tronco.
   - Cabeça ou tronco zerados: nocaute. Pernas zeradas: fica lento e não corre, avança nem esquiva.
