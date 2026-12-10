@@ -2,25 +2,26 @@
 
 Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
-## Abertura
-Logo BDB e barra de carregamento (5 a 7 segundos), depois "Toque para iniciar". Se o celular estiver em pé, a abertura já pede pra virar.
+## Controles
+**Joystick (metade esquerda da tela, toque em qualquer lugar)**
+- Empurrar pro lado: andar. Segurar empurrado: correr (gasta fôlego).
+- Dois toques rápidos na direção do oponente: avanço. Dois toques pra trás: esquiva (invulnerável por um instante).
+- Soltar e ficar parado: **defende** sozinho. Parar bem na hora do golpe: **parry** (o outro fica tonto).
 
-## Botões na tela
-**Esquerda**
-- ◀ ▶: andar (segure). Toque ▶ duas vezes rápido: avançar correndo.
-- DEFESA: segure pra defender. Tocar bem na hora que o golpe chega: **parry** (o outro fica tonto).
-- ESQUIVA: pula pra trás e fica invulnerável por um instante.
+**Botões (direita)**
+- SOCO ESQ / SOCO DIR e CHUTE ESQ / CHUTE DIR.
+- Toque rápido: golpe rápido. **Segure o botão**: golpe forte (o botão acende e o golpe sai sozinho).
+- ESPECIAL: o próprio botão vai enchendo; quando completa, pulsa.
 
-**Direita**
-- SOCO: toques seguidos fazem combo de 3 (jab, direto, gancho).
-- CHUTE: dá pra emendar depois dos socos.
-- FORTE: soco forte (demora pra sair, o punho brilha).
-- ESPECIAL: acende quando a barra enche.
+## Regras
+- **Fôlego:** todo golpe, avanço, esquiva e corrida gasta. Volta sozinho quando você para de atacar. Sem fôlego, não dá golpe.
+- **Defesa:** golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
+- **Vida por partes:** cabeça, tronco e pernas.
+  - Soco (rápido ou forte) → cabeça. Chute rápido → pernas. Chute forte → tronco.
+  - Cabeça ou tronco zerados: nocaute. Pernas zeradas: fica lento e não corre, avança nem esquiva.
+  - Tronco machucado diminui o fôlego máximo.
+- **Destro ou canhoto** (no vestiário): golpes do lado forte dão 10% a mais de dano.
+- Luta de 99 segundos. Se o tempo acabar, ganha quem tiver mais vida somando as partes.
 
 ## No PC
-A/D anda · S defende · Q esquiva · E avança · J soco · K chute · L forte · U especial · Esc pausa
-
-## O que tem
-- Vestiário: nome, pele, cabelo, barba, boné/bandana/touca, parte de cima, parte de baixo, pés e mãos, com cores. Fica salvo no aparelho.
-- 3 dificuldades da IA (Fácil, Normal, Difícil).
-- Luta de 99 segundos. Se o tempo acabar, ganha quem tiver mais vida.
+A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · Esc pausa
