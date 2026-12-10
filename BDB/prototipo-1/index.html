@@ -138,7 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-162330'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261210-163015'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -661,8 +661,8 @@ function drawHead(o, x, y, rot, scale, hurt) {
 }
 
 // ================= visual pintado (teste): peças de imagem presas no esqueleto =================
-const PA = { tronco_cabeca: { top: [.436, .3016], bot: [.71, .9732] }, braco: { top: [.569, .049], bot: [.608, .953] }, antebraco: { top: [.8, .067], bot: [.181, .938] },
-  coxa: { top: [.657, .043], bot: [.406, .958] }, canela: { top: [.745, .032], bot: [.495, .946] }, tronco: { top: [.436, .061], bot: [.71, .964] } };
+const PA = { tronco_cabeca: { top: [.405, .3017], bot: [.56, .9767] }, braco: { top: [.56, .044], bot: [.622, .95] }, antebraco: { top: [.8, .062], bot: [.178, .945] },
+  coxa: { top: [.519, .038], bot: [.429, .947] }, canela: { top: [.744, .032], bot: [.421, .953] } };
 const PIMG = {}; let pupN = 0;
 ['tronco_cabeca', 'braco', 'antebraco', 'coxa', 'canela', 'pe'].forEach((n, i, arr) => {
   const im = new Image(); im.onload = () => { pupN++; }; im.src = 'pecas/' + n + '.webp?v=' + APP_VER; PIMG[n] = im;
@@ -686,19 +686,19 @@ function drawPuppet(f, s, gl, far, near) {
     const [hx, hy, kx, ky, fx2, fy] = s[k]; dim(back);
     const pe = PIMG.pe, fw = 42, fh = fw * pe.height / pe.width, rot = Math.atan2(fy - ky, fx2 - kx) - Math.PI / 2;
     ctx.save(); ctx.translate(fx2, fy); ctx.rotate(rot); ctx.drawImage(pe, -.354 * fw, -.127 * fh - 4, fw, fh); ctx.restore();
-    bone(PIMG.canela, PA.canela.top, PA.canela.bot, [kx, ky - 4], [fx2, fy], 105, 23);
-    bone(PIMG.coxa, PA.coxa.top, PA.coxa.bot, [hx, hy - 8], [kx, ky + 6], 130, 34);
+    bone(PIMG.canela, PA.canela.top, PA.canela.bot, [kx, ky - 4], [fx2, fy], 104, 23);
+    bone(PIMG.coxa, PA.coxa.top, PA.coxa.bot, [hx, hy - 8], [kx, ky + 6], 191, 34);
     dim(false); if (gl === k) glowAt(fx2, fy);
   };
   const arm = (k, back) => {
     const [ex, ey, hx, hy] = arms[k]; dim(back);
-    bone(PIMG.braco, PA.braco.top, PA.braco.bot, [so[0], so[1] - 4], [ex, ey + 3], 128, 22);
-    bone(PIMG.antebraco, PA.antebraco.bot, PA.antebraco.top, [ex, ey], [hx, hy], 115, 19);
+    bone(PIMG.braco, PA.braco.top, PA.braco.bot, [so[0], so[1] - 4], [ex, ey + 3], 131, 22);
+    bone(PIMG.antebraco, PA.antebraco.bot, PA.antebraco.top, [ex, ey], [hx, hy], 90, 19);
     dim(false); if (gl === k) glowAt(hx, hy);
   };
   arm(far[0], true); leg(far[1], true);
   // tronco e cabeça numa peça só (os golpes continuam separando cabeça e tronco)
-  bone(PIMG.tronco_cabeca, PA.tronco_cabeca.bot, PA.tronco_cabeca.top, [4, s.hipY + 10], [s.sx + 2, s.sy - 6], 165, 50);
+  bone(PIMG.tronco_cabeca, PA.tronco_cabeca.bot, PA.tronco_cabeca.top, [4, s.hipY + 10], [s.sx + 2, s.sy - 6], 207, 50);
   leg(near[1], false);
   arm(near[0], false);
 }
