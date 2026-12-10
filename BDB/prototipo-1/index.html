@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-155354'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261210-160512'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -247,7 +247,7 @@ const PPOSE = { p0: [['jabW', 'jabA'], ['crossW', 'crossA']], p1: [['fHookW', 'f
 const SPECIAL = { special: true, dur: 1.35, reach: 265, cost: 0, hits: [
   { t: .3, dmg: 10, hs: .45, kb: 30, p: 'jabA', part: 'cabeca' }, { t: .52, dmg: 10, hs: .45, kb: 30, p: 'crossA', part: 'cabeca' },
   { t: .76, dmg: 14, hs: .5, kb: 40, p: 'kickA', part: 'tronco' }, { t: 1.02, dmg: 26, hs: 1, kb: 560, p: 'fHookA', part: 'cabeca' }] };
-const PARTS = ['cabeca', 'tronco', 'pernas'], PNAME = { cabeca: 'CABEÇA', tronco: 'TRONCO', pernas: 'PERNAS' }, PMAX = { cabeca: 120, tronco: 150, pernas: 120 };
+const PARTS = ['cabeca', 'tronco', 'pernaE', 'pernaD'], PNAME = { cabeca: 'CABEÇA', tronco: 'TRONCO', pernaE: 'PERNA ESQ', pernaD: 'PERNA DIR' }, PMAX = { cabeca: 120, tronco: 150, pernaE: 80, pernaD: 80 };
 function mkAtk(f, kind, side, strong) {
   const key = kind + (strong ? 1 : 0), b = BASE[key], front = side === f.lead, pp = PPOSE[key][front ? 0 : 1];
   const dmg = Math.round(b.dmg[front ? 0 : 1] * (side === f.dom ? 1.1 : 1) * 10) / 10;
@@ -309,8 +309,9 @@ function doAct(f, act) {
 function foe(f) { return f === P ? E : P; }
 function popAt(f) { return f.face > 0 ? W * .2 : W * .8; }
 function hurtPart(def, part, dmg) {
+  if (part === 'pernas') part = def.lead === 'L' ? 'pernaE' : 'pernaD'; // chute baixo pega a perna da frente
   def.parts[part] = Math.max(0, def.parts[part] - dmg);
-  if (part === 'pernas' && def.parts.pernas <= 0 && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .4, 'PERNAS BAMBAS!', '#ff8a6a', 1.2, 34); }
+  if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .4, 'PERNAS BAMBAS!', '#ff8a6a', 1.2, 34); }
   def.stam = Math.min(def.stam, stamMax(def));
 }
 function resolveHit(att, def, h, special) {
@@ -320,7 +321,7 @@ function resolveHit(att, def, h, special) {
   if (def.st === 'ko') return;
   if (def.st === 'dodge' && def.t < .24) { pop(popAt(def), H * .34, 'ESQUIVOU!', '#7fd4ff', .8, 30); def.stats.dodges++; return; }
   const dir = Math.sign(def.x - att.x) || -def.face;
-  const sx = (att.x + def.x) / 2 + att.face * 20, sy = h.part === 'pernas' ? -70 : h.part === 'tronco' ? -150 : -230;
+  const sx = (att.x + def.x) / 2 + att.face * 20, sy = h.part === 'pernas' ? -70 : h.part === 'tronco' ? -185 : -262;
   if (blocking(def) && h.part !== 'pernas') {
     if (!special && def.parryT < .15) {
       setSt(att, 'stun'); att.stunT = .9; att.atk = null; att.queued = null; def.sp = Math.min(100, def.sp + 10); def.stats.parries++;
@@ -346,7 +347,7 @@ function resolveHit(att, def, h, special) {
   if (att.combo >= 2) pop(popAt(att), H * .3, att.combo + ' GOLPES!', '#fff', .9, 34, true);
   const big = h.dmg >= 18;
   sfx(big ? 'heavy' : 'hit'); hitstop = big ? .13 : .06; shake = big ? 14 : 5; spark(sx, sy, big ? '#ff9a3a' : '#fff2a8', big ? 1.6 : 1);
-  dmgText(def.x, sy - 40, h.dmg, h.part);
+  dmgText(def.x, sy - 40, h.dmg, h.part === 'pernas' ? (def.lead === 'L' ? 'pernaE' : 'pernaD') : h.part);
   if (def.parts.cabeca <= 0 || def.parts.tronco <= 0) ko(def, att);
 }
 function ko(def, att) {
@@ -542,7 +543,8 @@ addEventListener('keyup', (e) => {
 addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ================= desenho: lutador =================
-const L = { thigh: 66, shin: 64, torso: 98, uarm: 52, farm: 50, neck: 12, head: 25 };
+// proporção de ~8 cabeças de altura (cabeça ≈ 37 de altura)
+const L = { thigh: 75, shin: 66, torso: 100, uarm: 60, farm: 56, neck: 8, head: 25, headR: 19 };
 function limb(ox, oy, a1, a2, l1, l2) {
   const r1 = a1 * D2R, r2 = (a1 + a2) * D2R;
   const x1 = ox + Math.sin(r1) * l1, y1 = oy + Math.cos(r1) * l1;
@@ -558,7 +560,7 @@ function skel(pose) {
   const hipY = -Math.max(fl[3], bl[3]);
   const tr = pose.t * D2R, sx = Math.sin(tr) * L.torso, sy = hipY - Math.cos(tr) * L.torso;
   const hr = (pose.t + pose.hd) * D2R;
-  const hx = sx + Math.sin(hr) * (L.neck + L.head), hy = sy - Math.cos(hr) * (L.neck + L.head);
+  const hx = sx + Math.sin(hr) * (L.neck + L.headR), hy = sy - Math.cos(hr) * (L.neck + L.headR);
   return { hipY, fl: [8, hipY, fl[0], fl[1] + hipY, fl[2], fl[3] + hipY], bl: [-8, hipY, bl[0], bl[1] + hipY, bl[2], bl[3] + hipY], sx, sy, hx, hy, tr, hr,
     fa: limb(sx + 6, sy + 6, pose.fa[0], pose.fa[1], L.uarm, L.farm), ba: limb(sx - 6, sy + 6, pose.ba[0], pose.ba[1], L.uarm, L.farm) };
 }
@@ -642,15 +644,16 @@ function drawHead(o, x, y, rot, scale, hurt) {
 const PA = { braco: { top: [.569, .049], bot: [.608, .953] }, antebraco: { top: [.8, .067], bot: [.181, .938] },
   coxa: { top: [.657, .043], bot: [.406, .958] }, canela: { top: [.745, .032], bot: [.495, .946] }, tronco: { top: [.436, .061], bot: [.71, .964] } };
 const PIMG = {}; let pupN = 0;
-['cabeca', 'tronco', 'braco', 'antebraco', 'coxa', 'canela', 'pe', 'j_ombro', 'j_cotovelo', 'j_quadril', 'j_joelho'].forEach((n, i, arr) => {
+['cabeca', 'tronco', 'braco', 'antebraco', 'coxa', 'canela', 'pe'].forEach((n, i, arr) => {
   const im = new Image(); im.onload = () => { pupN++; }; im.src = 'pecas/' + n + '.webp?v=' + APP_VER; PIMG[n] = im;
 });
-const pupReady = () => pupN >= 11;
-function bone(img, pa, pb, A, B, wm) {
+const pupReady = () => pupN >= 7;
+function bone(img, pa, pb, A, B, wpx, W) {
   const ax = pa[0] * img.width, ay = pa[1] * img.height, bx = pb[0] * img.width, by = pb[1] * img.height;
-  const sc = Math.hypot(B[0] - A[0], B[1] - A[1]) / Math.hypot(bx - ax, by - ay);
-  const ang = Math.atan2(B[1] - A[1], B[0] - A[0]) - Math.atan2(by - ay, bx - ax);
-  ctx.save(); ctx.translate(A[0], A[1]); ctx.rotate(ang); ctx.scale(sc * (wm || 1), sc); ctx.drawImage(img, -ax, -ay); ctx.restore();
+  // comprimento = osso do esqueleto; largura = medida anatômica (W), independente da imagem
+  const li = Math.hypot(bx - ax, by - ay), lw = Math.hypot(B[0] - A[0], B[1] - A[1]);
+  ctx.save(); ctx.translate(A[0], A[1]); ctx.rotate(Math.atan2(B[1] - A[1], B[0] - A[0]));
+  ctx.scale(lw / li, W / wpx); ctx.rotate(-Math.atan2(by - ay, bx - ax)); ctx.drawImage(img, -ax, -ay); ctx.restore();
 }
 function cap(img, x, y, d) { ctx.drawImage(img, x - d / 2, y - d / 2 * img.height / img.width, d, d * img.height / img.width); }
 function glowAt(x, y) { ctx.fillStyle = 'rgba(255,140,40,' + (.35 + Math.sin(performance.now() / 40) * .15) + ')'; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); }
@@ -661,25 +664,22 @@ function drawPuppet(f, s, gl, far, near) {
   const dim = (on) => { ctx.filter = on ? 'brightness(.6) saturate(.8)' : 'none'; };
   const leg = (k, back) => {
     const [hx, hy, kx, ky, fx2, fy] = s[k]; dim(back);
-    const pe = PIMG.pe, fw = 40, fh = fw * pe.height / pe.width, rot = Math.atan2(fy - ky, fx2 - kx) - Math.PI / 2;
+    const pe = PIMG.pe, fw = 42, fh = fw * pe.height / pe.width, rot = Math.atan2(fy - ky, fx2 - kx) - Math.PI / 2;
     ctx.save(); ctx.translate(fx2, fy); ctx.rotate(rot); ctx.drawImage(pe, -.354 * fw, -.127 * fh - 4, fw, fh); ctx.restore();
-    bone(PIMG.canela, PA.canela.top, PA.canela.bot, [kx, ky], [fx2, fy], 1.12);
-    bone(PIMG.coxa, PA.coxa.top, PA.coxa.bot, [hx, hy - 6], [kx, ky + 4], 1.18);
+    bone(PIMG.canela, PA.canela.top, PA.canela.bot, [kx, ky - 4], [fx2, fy], 105, 23);
+    bone(PIMG.coxa, PA.coxa.top, PA.coxa.bot, [hx, hy - 8], [kx, ky + 6], 130, 34);
     dim(false); if (gl === k) glowAt(fx2, fy);
   };
   const arm = (k, back) => {
     const [ex, ey, hx, hy] = arms[k]; dim(back);
-    bone(PIMG.braco, PA.braco.top, PA.braco.bot, so, [ex, ey]);
-    bone(PIMG.antebraco, PA.antebraco.bot, PA.antebraco.top, [ex, ey], [hx, hy]);
-    cap(PIMG.j_cotovelo, ex, ey, 20);
-    if (!back) cap(PIMG.j_ombro, so[0], so[1] + 4, 28);
+    bone(PIMG.braco, PA.braco.top, PA.braco.bot, [so[0], so[1] - 4], [ex, ey + 3], 128, 22);
+    bone(PIMG.antebraco, PA.antebraco.bot, PA.antebraco.top, [ex, ey], [hx, hy], 115, 19);
     dim(false); if (gl === k) glowAt(hx, hy);
   };
   arm(far[0], true); leg(far[1], true);
-  bone(PIMG.tronco, PA.tronco.bot, PA.tronco.top, [6, s.hipY + 8], [s.sx + 4, s.sy - 4], 1.3);
+  bone(PIMG.tronco, PA.tronco.bot, PA.tronco.top, [4, s.hipY + 10], [s.sx + 2, s.sy - 6], 165, 50);
   leg(near[1], false);
-  cap(PIMG.j_quadril, 8, s.hipY + 10, 34);
-  const ch = PIMG.cabeca, hh = 56, hw = hh * ch.width / ch.height;
+  const ch = PIMG.cabeca, hh = 50, hw = hh * ch.width / ch.height;
   ctx.save(); ctx.translate(s.sx + 2, s.sy + 2); ctx.rotate(s.hr * .8 - s.tr); ctx.rotate(s.tr);
   if (f.st === 'hit' || f.st === 'ko') ctx.rotate(-.15);
   ctx.drawImage(ch, -.501 * hw, -.991 * hh, hw, hh); ctx.restore();
@@ -703,7 +703,7 @@ function drawFighter(f, x, scale) {
   arm(far[0], true); leg(far[1], true);
   drawTorso(o, s);
   leg(near[1], false);
-  drawHead(o, s.hx, s.hy, s.hr * .8, 0, hurt);
+  drawHead(o, s.hx, s.hy, s.hr * .8, .76, hurt);
   arm(near[0], false);
   }
   if (f.st === 'stun') { ctx.fillStyle = '#ffcf3a'; for (let i = 0; i < 3; i++) { const a = performance.now() / 300 + i * 2.1; ctx.beginPath(); ctx.arc(s.hx + Math.cos(a) * 30, s.hy - 34 + Math.sin(a) * 8, 5, 0, 7); ctx.fill(); } }
@@ -765,6 +765,16 @@ function drawBGDrawn(cx) {
 }
 
 // ================= HUD =================
+function miniBody(cx, y, f, left) {
+  const c = (p) => partCol(f.parts[p] / PMAX[p]);
+  ctx.save(); ctx.translate(cx, y); ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 1.5;
+  const box = (x, yy, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, yy, w, h); ctx.strokeRect(x, yy, w, h); };
+  ctx.fillStyle = c('cabeca'); ctx.beginPath(); ctx.arc(0, 4, 4.5, 0, 7); ctx.fill(); ctx.stroke();
+  box(-6, 10, 12, 14, c('tronco')); box(-10, 11, 3.5, 11, c('tronco')); box(6.5, 11, 3.5, 11, c('tronco'));
+  const lE = c('pernaE'), lD = c('pernaD'); box(-6, 25, 5, 15, left ? lE : lD); box(1, 25, 5, 15, left ? lD : lE);
+  ctx.font = 'bold 8px Trebuchet MS, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(f.ai ? 'CPU' : 'VOCÊ', 0, 50);
+  ctx.restore();
+}
 function partCol(k) { return k > .6 ? '#3fd16a' : k > .3 ? '#ffcf3a' : '#e03a2a'; }
 function drawHUD() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -773,32 +783,37 @@ function drawHUD() {
     const left = f === P, x0 = left ? 70 : W - 70 - bw;
     ctx.font = 'bold 13px Trebuchet MS, sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = left ? 'left' : 'right';
     ctx.fillText(f.name.toUpperCase() + (f.lado === 'canhoto' ? '  · canhoto' : '  · destro'), left ? x0 : x0 + bw, top + 10);
-    // partes do corpo
-    const gap = 6, sw = (bw - gap * 2) / 3;
+    // fôlego (barra cheia em cima)
+    const sm = stamMax(f), fy = top + 16, fh = 12;
+    ctx.fillStyle = 'rgba(10,8,16,.85)'; ctx.fillRect(x0 - 2, fy - 2, bw + 4, fh + 4);
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; if (left) ctx.fillRect(x0, fy, bw * sm / 100, fh); else ctx.fillRect(x0 + bw * (1 - sm / 100), fy, bw * sm / 100, fh);
+    const sg = ctx.createLinearGradient(left ? x0 : x0 + bw, 0, left ? x0 + bw : x0, 0); sg.addColorStop(0, '#d8c02a'); sg.addColorStop(1, '#8fd63a');
+    const low = f.stam < 25;
+    ctx.fillStyle = low && Math.floor(performance.now() / 200) % 2 ? '#e03a2a' : sg;
+    if (left) ctx.fillRect(x0, fy, bw * f.stam / 100, fh); else ctx.fillRect(x0 + bw * (1 - f.stam / 100), fy, bw * f.stam / 100, fh);
+    ctx.font = 'bold 9px Trebuchet MS, sans-serif'; ctx.fillStyle = '#120c08'; ctx.textAlign = left ? 'right' : 'left';
+    ctx.fillText('FÔLEGO', left ? x0 + bw - 4 : x0 + 4, fy + 9);
+    // partes do corpo, uma barrinha por linha
+    const rw = 64;
     PARTS.forEach((pt, i) => {
-      const sx = x0 + i * (sw + gap), k = f.parts[pt] / PMAX[pt];
+      const y = fy + fh + 6 + i * 13, k = f.parts[pt] / PMAX[pt];
       f.show[pt] = Math.max(f.parts[pt], f.show[pt] - 40 / 60);
       const ks = f.show[pt] / PMAX[pt];
-      ctx.fillStyle = 'rgba(10,8,16,.85)'; ctx.fillRect(sx - 2, top + 16, sw + 4, 16);
-      ctx.fillStyle = '#fff'; ctx.fillRect(sx, top + 18, sw * ks, 12);
-      ctx.fillStyle = partCol(k); ctx.fillRect(sx, top + 18, sw * k, 12);
-      ctx.font = 'bold 9px Trebuchet MS, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = k > .3 ? '#120c08' : '#fff';
-      ctx.fillText(PNAME[pt], sx + sw / 2, top + 28);
+      const bx = left ? x0 + bw - 70 - rw : x0 + 70;
+      ctx.fillStyle = 'rgba(10,8,16,.8)'; ctx.fillRect(bx - 1, y - 1, rw + 2, 7);
+      ctx.fillStyle = '#fff'; ctx.fillRect(bx, y, rw * ks, 5);
+      ctx.fillStyle = partCol(k); ctx.fillRect(bx, y, rw * k, 5);
+      ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.textAlign = left ? 'right' : 'left';
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(PNAME[pt], left ? x0 + bw : x0, y + 6);
+      ctx.fillStyle = '#fff'; ctx.fillText(PNAME[pt], left ? x0 + bw : x0, y + 6);
     });
-    // fôlego
-    const fw = bw * .62, fx0 = left ? x0 : x0 + bw - fw, sm = stamMax(f);
-    ctx.fillStyle = 'rgba(10,8,16,.85)'; ctx.fillRect(fx0 - 2, top + 36, fw + 4, 11);
-    ctx.fillStyle = 'rgba(90,209,255,.18)'; if (left) ctx.fillRect(fx0, top + 38, fw * sm / 100, 7); else ctx.fillRect(fx0 + fw * (1 - sm / 100), top + 38, fw * sm / 100, 7);
-    const low = f.stam < 25;
-    ctx.fillStyle = low && Math.floor(performance.now() / 200) % 2 ? '#e03a2a' : '#5ad1ff';
-    if (left) ctx.fillRect(fx0, top + 38, fw * f.stam / 100, 7); else ctx.fillRect(fx0 + fw * (1 - f.stam / 100), top + 38, fw * f.stam / 100, 7);
-    ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.fillStyle = '#c9e8ff'; ctx.textAlign = left ? 'left' : 'right';
-    ctx.fillText('FÔLEGO', left ? fx0 + fw + 8 : fx0 - 8, top + 46);
+    // bonequinho com o estado de cada parte
+    miniBody(left ? 34 : W - 34, top + 58, f, left);
     // retrato
     const px = left ? 34 : W - 34;
     ctx.fillStyle = '#2b2536'; ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, top + 26, 24, 0, 7); ctx.fill(); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.arc(px, top + 26, 22, 0, 7); ctx.clip(); ctx.translate(px, top + 30); ctx.scale(left ? .78 : -.78, .78); drawHead(f.outfit, 0, 0, 0, 0, f.st === 'hit' || f.st === 'ko'); ctx.restore();
-    if (f.legsOut) { ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.fillStyle = '#ff8a6a'; ctx.textAlign = 'center'; ctx.fillText('PERNAS BAMBAS', px, top + 62); }
+    if (f.legsOut) { ctx.font = 'bold 10px Trebuchet MS, sans-serif'; ctx.fillStyle = '#ff8a6a'; ctx.textAlign = 'center'; ctx.fillText('PERNAS BAMBAS', px, top + 118); }
   }
   ctx.textAlign = 'center'; ctx.font = 'bold 22px Bangers, Impact, sans-serif'; ctx.fillStyle = fightT < 10 ? '#ff6a3a' : '#fff'; ctx.fillText(Math.ceil(fightT), W / 2, 74);
   for (const p of pops) {
