@@ -74,6 +74,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bSp{--p:0%;right:calc(184px + env(safe-area-inset-right));bottom:58px;width:70px;height:70px;font-size:11px;color:#fff;background:conic-gradient(rgba(255,106,58,.85) var(--p),rgba(40,36,50,.6) 0)}
 #bSp.ready{background:#ff6a3a;animation:pulse2 .7s infinite alternate}
 @keyframes pulse2{to{transform:scale(1.1)}}
+#upd{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,#86cdf7,#6fe3f0);color:#06202c;font-weight:800;font-size:15px;padding:10px 22px;border-radius:30px;box-shadow:0 6px 20px #0009;cursor:pointer;display:none;text-align:center;max-width:90vw;border:0}
+#upd.on{display:block;animation:updIn .4s ease-out}
+#upd small{display:block;font-size:12px;font-weight:600}
+@keyframes updIn{from{transform:translate(-50%,-30px);opacity:0}}
 #rot{display:none;position:fixed;inset:0;background:#0d0b14;z-index:50;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 #full{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:8px;min-width:44px;min-height:40px;border-radius:10px;border:2px solid #4a4160;background:rgba(18,15,26,.8);font-size:13px;padding:0 10px}
@@ -123,12 +127,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="obtns" id="oBtns"></div>
 </div>
 <button id="full">Tela cheia</button>
+<button id="upd"></button>
 <div id="rot"><div class="logo" style="text-align:center">GIRE O<br>CELULAR</div><p>O jogo é na horizontal.</p></div>
 
 <script>
 'use strict';
 {
 // ================= base =================
+const APP_VER = '20261210-151605'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -871,6 +877,20 @@ $('full').onclick = () => { const el = document.documentElement; const p = el.re
 })();
 mode = 'boot'; show(null); $('full').style.display = 'none';
 requestAnimationFrame(frame);
+// ---- aviso de nova versão: confere o version.json do servidor de tempos em tempos ----
+(function () {
+  const box = $('upd'); let found = null;
+  const showUpd = (v) => { found = v; box.innerHTML = 'Nova versão disponível — toque para atualizar' + (mode === 'fight' && endT <= 0 ? '<small>A luta atual será encerrada.</small>' : ''); box.classList.add('on'); };
+  box.onclick = () => { if (found) location.replace(location.pathname + '?v=' + encodeURIComponent(found)); };
+  async function check() {
+    if (location.protocol === 'file:' || location.hostname.endsWith('claudeusercontent.com')) return;
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (j && j.v && j.v !== APP_VER) showUpd(j.v); } catch (e) {}
+  }
+  setTimeout(check, 2500); setInterval(check, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  addEventListener('pageshow', () => check()); addEventListener('focus', () => check()); addEventListener('online', () => check());
+  addEventListener('pointerdown', () => { const t = Date.now(); if (t - (window.__updLast || 0) > 30000) { window.__updLast = t; check(); } }, { passive: true });
+})();
 window.__bdb = { get P() { return P; }, get E() { return E; }, request, startFight, openVest, setDiff: (d) => diff = d, get mode() { return mode; } };
 }
 </script>
