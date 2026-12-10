@@ -134,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-153021'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261210-153716'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -659,7 +659,22 @@ function drawFighter(f, x, scale) {
 
 // ================= desenho: cenário =================
 const BLD = Array.from({ length: 16 }, (_, i) => ({ x: i * 160 - 300, w: 120 + hash(i) * 70, h: 220 + hash(i + 9) * 260 }));
+// fundo pintado (fundo.jpg ao lado do index.html). Se não existir, usa o cenário desenhado.
+const BGIMG = new Image(); let bgOk = false;
+BGIMG.onload = () => { bgOk = true; }; BGIMG.src = 'fundo.jpg?v=' + APP_VER;
 function drawBG(cx) {
+  if (bgOk) {
+    const IH = 800, IW = IH * BGIMG.width / BGIMG.height, top = -IH * .82;
+    const center = 600 + (cx - 600) * .5;
+    ctx.fillStyle = '#0d0b14'; ctx.fillRect(cx - 2000, -1200, 4000, 2400);
+    ctx.drawImage(BGIMG, center - IW / 2, top, IW, IH);
+    const g = ctx.createLinearGradient(0, -60, 0, IH + top); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = g; ctx.fillRect(cx - 2000, -60, 4000, IH);
+    return;
+  }
+  drawBGDrawn(cx);
+}
+function drawBGDrawn(cx) {
   const g = ctx.createLinearGradient(0, -600, 0, 0); g.addColorStop(0, '#120f24'); g.addColorStop(1, '#3a2340');
   ctx.fillStyle = g; ctx.fillRect(cx - 1400, -700, 2800, 700);
   ctx.fillStyle = '#f3ead7'; ctx.beginPath(); ctx.arc(cx * .9 + 380, -520, 26, 0, 7); ctx.fill();
