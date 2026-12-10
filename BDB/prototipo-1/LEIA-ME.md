@@ -3,7 +3,7 @@
 Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
 ## Controles
-**Joystick (metade esquerda da tela, toque em qualquer lugar)**
+**Joystick (canto inferior esquerdo da tela; o PROVOCAR fica logo acima)**
 - Empurrar pro lado: andar. Segurar empurrado: correr (gasta fôlego).
 - Dois toques rápidos na direção do oponente: avanço. Dois toques pra trás: esquiva (invulnerável por um instante).
 - Soltar e ficar parado: **defende** sozinho. Parar bem na hora do golpe: **parry** (o outro fica tonto).
@@ -34,7 +34,7 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
 ## Visual
 - Membro inutilizado aparece quebrado (braço pendurado, rachadura) e fica preto com X no bonequinho.
-- Hematomas, olho inchado e corte aparecem conforme apanha. Plateia em volta, câmera que aproxima nos golpes fortes e no nocaute, partículas, 4 cenários sorteados, entrada dos lutadores e tela de vitória.
+- Hematomas, olho inchado e corte aparecem conforme apanha. Câmera que aproxima nos golpes fortes e no nocaute, partículas, 4 cenários sorteados, entrada dos lutadores e tela de vitória.
 
 ## No PC
 A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · T provoca · Espaço levanta · Esc pausa

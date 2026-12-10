@@ -88,7 +88,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #over.res .obtns{justify-content:flex-end}
 .cb.charge{box-shadow:0 0 0 4px #ffcf3a,0 0 18px #ff8a2a;background:rgba(255,140,40,.75)}
 .cb.locked{opacity:.35;filter:grayscale(1)}
-.cb.locked::after{content:'✕';position:absolute;font-size:44px;color:#e03a2a;text-shadow:none}
 #bSp{--p:0%;right:calc(184px + env(safe-area-inset-right));bottom:58px;width:70px;height:70px;font-size:11px;color:#fff;background:conic-gradient(rgba(255,106,58,.85) var(--p),rgba(40,36,50,.6) 0)}
 #bSp.ready{background:#ff6a3a;animation:pulse2 .7s infinite alternate}
 @keyframes pulse2{to{transform:scale(1.1)}}
@@ -99,6 +98,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 #rot{display:none;position:fixed;inset:0;background:#0d0b14;z-index:50;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 #full{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:8px;min-width:44px;min-height:40px;border-radius:10px;border:2px solid #4a4160;background:rgba(18,15,26,.8);font-size:13px;padding:0 10px}
+
+/* ===== botões no padrão do AMV: degradê, borda branca, relevo embaixo, brilho em cima e listras ===== */
+.mbtn,.chip,.vit,#pause{position:relative}
+.mbtn,.chip,.vit,.cb,#pause,#full{overflow:hidden;color:#fff;font-family:"Trebuchet MS",system-ui,sans-serif;font-weight:900;text-shadow:0 2px 0 #0007;border:3px solid #ffffffd9;
+  --bg:linear-gradient(180deg,#ff5468 0%,#ee1132 48%,#c8001c 100%);--sh:#7c0013;background:var(--bg);
+  box-shadow:0 5px 0 var(--sh),0 8px 14px #000a,inset 0 3px 0 #ffffff70,inset 0 -4px 0 #00000030;transition:transform .32s cubic-bezier(.34,1.9,.5,1)}
+.mbtn::before,.chip::before,.vit::before,.cb::before,#pause::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(118deg,#ffffff16 0 14px,transparent 14px 28px);pointer-events:none;border-radius:inherit}
+.mbtn::after,.chip::after,.vit::after,.cb::after,#pause::after{content:'';position:absolute;left:10%;right:10%;top:3px;height:36%;border-radius:20px 20px 40px 40px;background:linear-gradient(180deg,#ffffff55,#ffffff00);pointer-events:none}
+.mbtn:active,.chip:active,.vit:active,.cb.on,.cb:active,#pause:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 var(--sh),0 3px 8px #000a,inset 0 3px 0 #ffffff70,inset 0 -4px 0 #00000030;transition:transform .06s,box-shadow .06s;filter:none}
+.mbtn{transform:none;border-radius:18px;font-size:20px;letter-spacing:.5px;min-height:52px;margin-bottom:5px}
+.mbtn.sec,.chip,.vit,#full{--bg:linear-gradient(180deg,#465063 0%,#2c3342 55%,#1f2430 100%);--sh:#0b0d12;border-color:#ffffff99}
+.chip.on,.vit.on{--bg:linear-gradient(180deg,#5dff8f 0%,#1fb158 48%,#12893f 100%);--sh:#0a5a27;background:var(--bg);color:#fff;border-color:#ffffffd9}
+.chip{border-radius:12px;font-size:14px;margin-bottom:5px}
+.vtabs .chip{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:14px;letter-spacing:0}
+.vit{border-radius:14px;margin-bottom:5px}
+#pause{border-radius:12px;--bg:linear-gradient(180deg,#5dff8f 0%,#1fb158 48%,#12893f 100%);--sh:#0a5a27}
+#full{box-shadow:0 4px 0 var(--sh),inset 0 3px 0 #ffffff30}
+.sw{border:3px solid #ffffffd9;box-shadow:0 4px 0 #0008}
+.cb{border-radius:50%;opacity:.92}
+#bPE,#bPD{--bg:linear-gradient(180deg,#ff5468 0%,#ee1132 48%,#c8001c 100%);--sh:#7c0013}
+#bKE,#bKD{--bg:linear-gradient(180deg,#ffb054 0%,#f07a1a 48%,#c85a08 100%);--sh:#7a3404}
+#bTa{--bg:linear-gradient(180deg,#5aa8ff 0%,#1f6fe0 48%,#1250b0 100%);--sh:#0b3270;right:auto;left:calc(16px + env(safe-area-inset-left));bottom:calc(46vh + 14px)}
+#bSp{--bg:linear-gradient(180deg,#465063 0%,#2c3342 55%,#1f2430 100%);--sh:#0b0d12;background:conic-gradient(#ff6a3acc var(--p),transparent 0),var(--bg);border-color:#ffffff99}
+#bSp.ready{--bg:linear-gradient(180deg,#ffe066 0%,#f5b800 48%,#c98a00 100%);--sh:#7a5200;background:var(--bg);animation:breathe 1s ease-in-out infinite}
+#bUp{left:calc(50% - 110px);right:auto;bottom:18%;transform:none;width:220px;height:64px;padding:0;border-radius:20px;font-size:24px;color:#fff;text-shadow:0 2px 0 #0007;--bg:linear-gradient(180deg,#5dff8f 0%,#1fb158 48%,#12893f 100%);--sh:#0a5a27;background:var(--bg);animation:breathe .7s ease-in-out infinite;opacity:1}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.08}}
+.cb.charge{--bg:linear-gradient(180deg,#ffe066 0%,#ffb020 48%,#e07a00 100%);--sh:#7a4200;background:var(--bg);box-shadow:0 5px 0 var(--sh),0 0 0 4px #fff6,0 0 22px #ffb020}
+.cb.locked{--bg:linear-gradient(180deg,#6a6a6a,#3a3a3a);--sh:#151515;background:var(--bg);opacity:.75}
+.cb.locked .ic,.cb.locked .lb,.cb.locked .flip{opacity:.35}
+#bTa .lb{font-size:7.5px;letter-spacing:-.2px}#bSp .lb{font-size:9px}
+#vcolors{scroll-margin-bottom:90px}
+.cb .xx{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:44px;font-style:normal;color:#ff2a1a;text-shadow:0 2px 0 #000;pointer-events:none;z-index:2}
+.cb.locked .xx{display:flex}
+#joyzone{top:auto;bottom:0;height:46vh;width:38vw}
 </style>
 </head>
 <body>
@@ -113,10 +146,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="ctrl">
   <div id="joyzone"></div>
   <div id="joy"><div id="knob"></div></div>
-  <button class="cb" id="bPE" aria-label="Soco esquerdo"><span class="flip"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13c0-3 2-5 5-5h13c3 0 5 2 5 5v6c0 5-4 8-9 8h-5c-5 0-9-3-9-8z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5"/><path d="M12 8v7M17 8v7M22 8v7M5 16h8" stroke="#1a0f0a" stroke-width="2" fill="none"/></svg></span><span class="lb">ESQ</span></button>
-  <button class="cb" id="bPD" aria-label="Soco direito"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13c0-3 2-5 5-5h13c3 0 5 2 5 5v6c0 5-4 8-9 8h-5c-5 0-9-3-9-8z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5"/><path d="M12 8v7M17 8v7M22 8v7M5 16h8" stroke="#1a0f0a" stroke-width="2" fill="none"/></svg><span class="lb">DIR</span></button>
-  <button class="cb kick" id="bKE" aria-label="Chute esquerdo"><span class="flip"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V9c0-2 1-3 3-3h4l2 8 9 3c4 1 6 3 6 5v1z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 23h24v4H4z" fill="#1a0f0a"/></svg></span><span class="lb">ESQ</span></button>
-  <button class="cb kick" id="bKD" aria-label="Chute direito"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V9c0-2 1-3 3-3h4l2 8 9 3c4 1 6 3 6 5v1z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 23h24v4H4z" fill="#1a0f0a"/></svg><span class="lb">DIR</span></button>
+  <button class="cb" id="bPE" aria-label="Soco esquerdo"><span class="flip"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13c0-3 2-5 5-5h13c3 0 5 2 5 5v6c0 5-4 8-9 8h-5c-5 0-9-3-9-8z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5"/><path d="M12 8v7M17 8v7M22 8v7M5 16h8" stroke="#1a0f0a" stroke-width="2" fill="none"/></svg></span><span class="lb">ESQ</span><i class="xx">✕</i></button>
+  <button class="cb" id="bPD" aria-label="Soco direito"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13c0-3 2-5 5-5h13c3 0 5 2 5 5v6c0 5-4 8-9 8h-5c-5 0-9-3-9-8z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5"/><path d="M12 8v7M17 8v7M22 8v7M5 16h8" stroke="#1a0f0a" stroke-width="2" fill="none"/></svg><span class="lb">DIR</span><i class="xx">✕</i></button>
+  <button class="cb kick" id="bKE" aria-label="Chute esquerdo"><span class="flip"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V9c0-2 1-3 3-3h4l2 8 9 3c4 1 6 3 6 5v1z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 23h24v4H4z" fill="#1a0f0a"/></svg></span><span class="lb">ESQ</span><i class="xx">✕</i></button>
+  <button class="cb kick" id="bKD" aria-label="Chute direito"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V9c0-2 1-3 3-3h4l2 8 9 3c4 1 6 3 6 5v1z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 23h24v4H4z" fill="#1a0f0a"/></svg><span class="lb">DIR</span><i class="xx">✕</i></button>
   <button class="cb" id="bSp" aria-label="Especial"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.5 8.5L28 8l-5 7.5 7 4.5-9 1-1 9-4-8-4 8-1-9-9-1 7-4.5L4 8l8.5 2.5z" fill="#ffcf3a" stroke="#1a0f0a" stroke-width="2" stroke-linejoin="round"/></svg><span class="lb">ESPECIAL</span></button>
   <button class="cb" id="bTa" aria-label="Provocar"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v15H14l-7 6v-6H4z" fill="#fff" stroke="#1a0f0a" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 10h2v5h-2zM13 16.5h2v2h-2zM18 10h2v5h-2zM18 16.5h2v2h-2z" fill="#c8432b"/></svg><span class="lb">PROVOCAR</span></button>
   <button class="cb" id="bUp">LEVANTA!</button>
@@ -157,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-172355'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261210-180310'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -1189,7 +1222,6 @@ function render() {
   ctx.setTransform(DPR * S, 0, 0, DPR * S, DPR * (W / 2 - camX * S + shx), DPR * (gy + shy));
   drawBG(camX);
   ctx.setTransform(DPR * S * z, 0, 0, DPR * S * z, DPR * (W / 2 - fxw * S * z + shx), DPR * (gy + 150 * S * (z - 1) + shy));
-  if (mode === 'fight' || mode === 'result') drawCrowd();
   if (mode === 'result') { drawResult(); return; }
   if (mode === 'fight' && P && introT > 0) { drawIntro(); return; }
   if (mode === 'fight' && P) {
