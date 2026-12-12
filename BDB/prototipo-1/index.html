@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261210-181206'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261211-225710'; // muda a cada versão publicada (igual ao version.json)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
 let W = 0, H = 0, DPR = 1, S = 1;
@@ -336,7 +336,7 @@ function newFight() {
   P.nick = 'O Desafiante'; E.nick = pick(NICKS);
   fightT = 99; endT = 0; fx.length = 0; pops.length = 0; slowmo = 0; paused = false;
   GU = null; resultF = null; crowdHype = 0; zoomKick = 0; introT = 2.8; pickBG();
-  hintT = firstFight ? 7 : 0; firstFight = false;
+  hintT = 0; firstFight = false;
 }
 const busy = (f) => !(f.st === 'idle' || f.st === 'walk' || f.st === 'run');
 const blocking = (f) => f.st === 'idle' || f.st === 'blockstun';
@@ -368,11 +368,12 @@ function doAct(f, act) {
 }
 function foe(f) { return f === P ? E : P; }
 function popAt(f) { return f.face > 0 ? W * .2 : W * .8; }
+const BROKE = { bracoE: 'BRAÇO ESQUERDO QUEBRADO!', bracoD: 'BRAÇO DIREITO QUEBRADO!', pernaE: 'PERNA ESQUERDA QUEBRADA!', pernaD: 'PERNA DIREITA QUEBRADA!' };
 function hurtPart(def, part, dmg) {
   const before = def.parts[part];
   def.parts[part] = Math.max(0, def.parts[part] - dmg);
-  if (before > 0 && def.parts[part] <= 0 && part !== 'cabeca' && part !== 'tronco') pop(popAt(def), H * .46, PNAME[part] + ' FORA!', '#ff8a6a', 1.2, 30);
-  if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .4, 'PERNAS BAMBAS!', '#ff8a6a', 1.2, 34); }
+  if (before > 0 && def.parts[part] <= 0 && part !== 'cabeca' && part !== 'tronco') pop(W / 2, H * .5, BROKE[part], '#ff5a3a', 2, 40);
+  if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .62, 'PERNAS BAMBAS!', '#ff8a6a', 1.4, 28); }
   def.stam = Math.min(def.stam, stamMax(def));
 }
 function resolveHit(att, def, h, special) {
@@ -419,7 +420,10 @@ function resolveHit(att, def, h, special) {
   if (big) { stars(sx, sy); zoomKick = .09; }
   if (att.ai && att.combo >= 3 && Math.random() < .3 && !att.say) att.say = { txt: pick(TAUNTS), t: 1.8 };
   if (def.parts.cabeca <= 0 || def.parts.tronco <= 0) knock(def, att);
+  else if (h.strong && !special && Math.random() < kdChance(def)) knock(def, att, true);
 }
+// golpe forte não defendido: 10% de derrubar + 10% por perna quebrada do oponente
+function kdChance(def) { return .1 + .1 * ((def.parts.pernaE <= 0) + (def.parts.pernaD <= 0)); }
 function ko(def, att) {
   if (def.st === 'ko' && endT > 0) return;
   if (def.st === 'down') { def.st = 'ko'; def.t = 1; } else setSt(def, 'ko'); def.vx = Math.sign(def.x - att.x) * 380; slowmo = 1.2; endT = 2.6;
@@ -1028,11 +1032,11 @@ function doTaunt(f) {
   f.say = { txt: pick(TAUNTS), t: 2.2 }; crowdHype = Math.max(crowdHype, .7);
 }
 // ---- nocaute e levantar ----
-function knock(def, att) {
+function knock(def, att, kd) {
   if (def.st === 'down' || def.st === 'ko') return;
   def.downs = (def.downs || 0) + 1; hintT = 0;
   setSt(def, 'down'); def.vx = Math.sign(def.x - att.x) * 380; def.atk = null; def.queued = null; slowmo = .9; crowdHype = 1.6;
-  pop(W / 2, H * .36, def.parts.tronco <= 0 ? 'SEM AR!' : 'NOCAUTE!', '#ff6a3a', 1.6, 64);
+  pop(W / 2, H * .36, kd ? 'KNOCKDOWN!' : def.parts.tronco <= 0 ? 'SEM AR!' : 'NOCAUTE!', '#ff6a3a', 1.6, 64);
   const d = def.downs;
   GU = { f: def, att, tries: 3, count: 10, pos: 0, dir: 1, speed: .75 + .45 * (d - 1), w: Math.max(.06, .26 - .065 * (d - 1)), c: rnd(.3, .7), wait: 1.3, aiT: rnd(1.2, 2.2), flash: 0, ok: 0 };
 }
@@ -1371,7 +1375,7 @@ requestAnimationFrame(frame);
   addEventListener('pageshow', () => check()); addEventListener('focus', () => check()); addEventListener('online', () => check());
   addEventListener('pointerdown', () => { const t = Date.now(); if (t - (window.__updLast || 0) > 30000) { window.__updLast = t; check(); } }, { passive: true });
 })();
-window.__bdb = { setBG: (i) => { if (BGS[i].ok) { BGIMG = BGS[i]; bgOk = true; } }, finish: () => finish(), knock: (d, a) => knock(d, a), get P() { return P; }, get E() { return E; }, request, startFight, openVest, setDiff: (d) => diff = d, get mode() { return mode; } };
+window.__bdb = { setBG: (i) => { if (BGS[i].ok) { BGIMG = BGS[i]; bgOk = true; } }, finish: () => finish(), knock: (d, a, k) => knock(d, a, k), kdChance: (f) => kdChance(f), hit: (a, d, h, sp) => resolveHit(a, d, h, sp), get P() { return P; }, get E() { return E; }, request, startFight, openVest, setDiff: (d) => diff = d, get mode() { return mode; } };
 }
 </script>
 </body>

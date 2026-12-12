@@ -28,7 +28,10 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - Luta de 99 segundos. Se o tempo acabar, ganha quem tiver mais vida somando as partes.
 
 ## Nocaute e levantar
-- Cabeça ou tronco zerados derrubam o lutador. Aparece uma barra com uma faixa verde: toque LEVANTA! quando a marca passar na faixa.
+- Cabeça ou tronco zerados derrubam o lutador.
+- Knockdown: golpe forte que não foi defendido tem 10% de chance de derrubar, +10% para cada perna quebrada de quem apanha (vale pros dois lados).
+- Quando um membro zera aparece na tela "BRAÇO/PERNA ESQUERDO(A)/DIREITO(A) QUEBRADO(A)!".
+- Aparece uma barra com uma faixa verde: toque LEVANTA! quando a marca passar na faixa.
 - São 3 tentativas e 10 segundos. Levantando, recupera 30% do que perdeu (membro quebrado continua quebrado).
 - Cada vez que cai de novo, a faixa fica menor e a marca mais rápida.
 
