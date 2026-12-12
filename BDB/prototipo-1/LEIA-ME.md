@@ -11,6 +11,15 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 **Botões (direita)**
 - SOCO ESQ / SOCO DIR e CHUTE ESQ / CHUTE DIR.
 - Toque rápido: golpe rápido. **Segure o botão**: golpe forte (o botão acende e o golpe sai sozinho).
+- **Golpe forte + direção do joystick** (sem direção continua o golpe forte normal):
+
+  | Direção | Soco | Chute |
+  |---|---|---|
+  | Frente (pro oponente) | Superman (pula pra frente, cabeça) | Voadora (pula pra frente, tronco) |
+  | Costas | Cotovelada (curta e rápida, cabeça) | Chute giratório (gira, tronco) |
+  | Cima | Uppercut (cabeça) | Chute alto (cabeça) |
+  | Baixo | Soco no corpo (tronco, tira fôlego) | Rasteira (pernas, não dá pra defender) |
+
 - ESPECIAL: o próprio botão vai enchendo; quando completa, pulsa.
 - PROVOCAR: o lutador solta uma frase ("Vem pra cima!", "Tu não falou que tu era o bonzão?"...), enche um pouco o especial, mas fica aberto pra levar golpe por um instante.
 
@@ -40,4 +49,4 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 - Hematomas, olho inchado e corte aparecem conforme apanha. Câmera que aproxima nos golpes fortes e no nocaute, partículas, 4 cenários sorteados, entrada dos lutadores e tela de vitória.
 
 ## No PC
-A/D anda (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · T provoca · Espaço levanta · Esc pausa
+A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · T provoca · Espaço levanta · Esc pausa
