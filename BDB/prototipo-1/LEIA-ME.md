@@ -53,9 +53,9 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 
 ## Visual 3D
 
-- Lutadores em 3D low poly, gerados por código em `lutador3d.js` (usa a biblioteca livre three.js, em `three.min.js`). Não precisa de modelo, imagem nem programa pago.
+- Lutadores em 3D com músculo, roupa com dobra, tatuagem e sombra de verdade, gerados por código em `lutador3d.js` (usa a biblioteca livre three.js, em `three.min.js`). Não precisa de modelo, imagem nem programa pago.
 - Os cenários continuam sendo as imagens `fundo*.jpg`. O código põe por cima a luz, a profundidade, a chuva, a fumaça e os reflexos no chão.
 - Cada cenário tem objetos que quebram quando alguém cai perto ou leva golpe pesado perto.
-- No vestiário dá pra girar o lutador arrastando o dedo nele. Peça nova: Pescoço > Corrente.
-- Se o celular ficar lento, a resolução do 3D baixa sozinha. Se não tiver WebGL, o jogo volta pro desenho antigo.
-- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json` e as imagens.
+- No vestiário dá pra girar o lutador arrastando o dedo nele. Peças: Pescoço > Corrente e Tatuagem (um braço, dois braços, peito e costas, fechado).
+- Se o celular ficar lento, a resolução do 3D baixa sozinha e, se precisar, o reflexo e a sombra projetada saem. Se não tiver WebGL, o jogo volta pro desenho antigo.
+- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json`, os três arquivos `.woff2` (letras Bangers e Barlow Condensed, de uso livre) e as imagens.
