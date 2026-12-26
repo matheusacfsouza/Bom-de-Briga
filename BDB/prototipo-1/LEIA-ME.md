@@ -50,3 +50,12 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
 ## No PC
 A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva, segurar ou Shift: correr) · J soco esq · K soco dir · N chute esq · M chute dir (segure pra forte) · U especial · T provoca · Espaço levanta · Esc pausa
+
+## Visual 3D
+
+- Lutadores em 3D low poly, gerados por código em `lutador3d.js` (usa a biblioteca livre three.js, em `three.min.js`). Não precisa de modelo, imagem nem programa pago.
+- Os cenários continuam sendo as imagens `fundo*.jpg`. O código põe por cima a luz, a profundidade, a chuva, a fumaça e os reflexos no chão.
+- Cada cenário tem objetos que quebram quando alguém cai perto ou leva golpe pesado perto.
+- No vestiário dá pra girar o lutador arrastando o dedo nele. Peça nova: Pescoço > Corrente.
+- Se o celular ficar lento, a resolução do 3D baixa sozinha. Se não tiver WebGL, o jogo volta pro desenho antigo.
+- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json` e as imagens.
