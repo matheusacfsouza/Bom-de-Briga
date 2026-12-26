@@ -58,4 +58,12 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 - Cada cenário tem objetos que quebram quando alguém cai perto ou leva golpe pesado perto.
 - No vestiário dá pra girar o lutador arrastando o dedo nele. Peças: Pescoço > Corrente e Tatuagem (um braço, dois braços, peito e costas, fechado).
 - Se o celular ficar lento, a resolução do 3D baixa sozinha e, se precisar, o reflexo e a sombra projetada saem. Se não tiver WebGL, o jogo volta pro desenho antigo.
-- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json`, os três arquivos `.woff2` (letras Bangers e Barlow Condensed, de uso livre) e as imagens.
+- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json`, `som.js`, a pasta `som` e os arquivos `.woff2` (letras Anton e Barlow Condensed, de uso livre) e as imagens.
+
+## Som, movimento e telas
+
+- `som/golpes.mp3` tem todos os efeitos numa faixa só; `som.js` sabe onde cada um começa. Ambientes (rua, bar, laje, quadra) e músicas (menu e luta) são arquivos separados. Tudo foi criado por código para o jogo.
+- Opções > volumes separados de golpes, música e ambiente, vibração e tela cheia.
+- Os lutadores usam molas em cada junta e pés plantados no chão. A queda pode ser de costas ou de frente, e cada uma tem o seu jeito de levantar (1,5 segundo, sem levar dano).
+- 9 em cada 10 adversários são destros.
+- Menu: Luta rápida (local, dificuldade e adversário), Lutador, Golpes, Opções e cartel de vitórias, derrotas e nocautes.

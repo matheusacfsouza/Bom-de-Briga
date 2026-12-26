@@ -1,0 +1,41 @@
+/* Bom de Briga — som. Todos os sons foram criados por código para o jogo (nada gravado de outro jogo).
+   golpes.mp3 tem todos os efeitos numa faixa só; um estalo no começo acerta o tempo em qualquer celular. */
+(function () {
+'use strict';
+const IX = {"cara0":[0.1495,0.674],"cara1":[0.9135,0.674],"cara2":[1.6775,0.674],"cara3":[2.4415,0.674],"caraF0":[3.2055,0.674],"caraF1":[3.9695,0.674],"caraF2":[4.7335,0.674],"caraF3":[5.4975,0.674],"corpo0":[6.2615,0.674],"corpo1":[7.0255,0.674],"corpo2":[7.7895,0.674],"corpoF0":[8.5534,0.674],"corpoF1":[9.3174,0.674],"corpoF2":[10.0814,0.674],"perna0":[10.8454,0.674],"perna1":[11.6094,0.674],"perna2":[12.3734,0.674],"bloq0":[13.1374,0.474],"bloq1":[13.7014,0.474],"bloq2":[14.2654,0.474],"parry":[14.8294,0.756],"osso0":[15.6754,0.564],"osso1":[16.3293,0.564],"vento0":[16.9833,0.1944],"vento1":[17.2678,0.1967],"vento2":[17.5544,0.1848],"ventoF0":[17.8293,0.2883],"ventoF1":[18.2076,0.2971],"ventoF2":[18.5947,0.2991],"ventoC0":[18.9839,0.34],"ventoC1":[19.4139,0.34],"pano0":[19.8439,0.1732],"pano1":[20.1071,0.1628],"pano2":[20.3599,0.1553],"pe0":[20.6052,0.172],"pe1":[20.8672,0.172],"pe2":[21.1292,0.172],"pe3":[21.3912,0.172],"peM0":[21.6532,0.206],"peM1":[21.9492,0.206],"peM2":[22.2451,0.206],"peM3":[22.5411,0.206],"queda0":[22.8371,0.854],"queda1":[23.7811,0.854],"joelho":[24.7251,0.504],"arrasto0":[25.3191,0.55],"arrasto1":[25.9591,0.55],"sopro0":[26.5991,0.1675],"sopro1":[26.8566,0.2046],"sopro2":[27.1513,0.1655],"sopro3":[27.4068,0.192],"dor0":[27.6888,0.263],"dor1":[28.0417,0.2553],"dor2":[28.387,0.2639],"folego":[28.7409,1.22],"madeira0":[30.0509,0.8336],"vidro0":[30.9745,0.7431],"madeira1":[31.8076,0.8112],"vidro1":[32.7089,0.719],"forte":[33.5179,0.28],"nocaute":[33.8879,2.204],"vs":[36.1818,2.004],"gongo":[38.2758,3.044],"uiMove":[41.4098,0.05],"uiOk":[41.5498,0.466],"uiVolta":[42.1058,0.14],"uiLuta":[42.3358,1.304],"vitoria":[43.7298,2.604],"derrota":[46.4238,2.7039],"coracao":[49.2177,0.45]}, LOOP = { amb: 12, mus: 21.81818 }, PAD = .2;
+const V = { efeitos: 1, musica: .7, ambiente: .8 }; try { Object.assign(V, JSON.parse(localStorage.getItem('bdb_som') || '{}')); } catch (e) {}
+let C = null, base = 'som/', ver = '', out, lpf, fxB, muB, amB, rev, duck, bank = null, off = 0, buf = {}, amb = null, mus = null, wantA = null, wantM = null, rr = {}, slow = 1, raw = {}, heart = 0;
+const get = (n) => raw[n] || (raw[n] = fetch(base + n + '.mp3?v=' + ver).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(() => { delete raw[n]; return null; }));
+const dec = (ab) => new Promise((ok) => { if (!ab) return ok(null); try { const p = C.decodeAudioData(ab.slice(0), ok, () => ok(null)); if (p && p.catch) p.catch(() => ok(null)); } catch (e) { ok(null); } });
+const load = async (n) => buf[n] || (buf[n] = await dec(await get(n)));
+function ir(len, tone) { const b = C.createBuffer(2, C.sampleRate * len, C.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let p = 0; for (let i = 0; i < d.length; i++) { const w = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); p += (w - p) * tone; d[i] = i < C.sampleRate * .008 ? 0 : p; } } return b; }
+const S = window.SOM = {
+  v: V, log: null,
+  pre(b, v) { base = b; ver = v; get('golpes'); get('mus_menu'); },
+  unlock() {
+    if (C) { if (C.state !== 'running') C.resume(); return; }
+    try { C = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); } catch (e) { return; }
+    const cp = C.createDynamicsCompressor(); cp.threshold.value = -14; cp.ratio.value = 5; cp.attack.value = .002; cp.release.value = .14; lpf = C.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 20000; out = C.createGain(); out.gain.value = .95; lpf.connect(cp); cp.connect(out); out.connect(C.destination);
+    const g = (to) => { const q = C.createGain(); q.connect(to); return q; }; fxB = g(lpf); duck = g(lpf); muB = g(duck); amB = g(duck); rev = C.createConvolver(); rev.buffer = ir(.9, .35); const rg = g(fxB); rg.gain.value = .5; rev.connect(rg); S.set();
+    C.resume(); (async () => { bank = await load('golpes'); if (bank) { const d = bank.getChannelData(0); let m = 0, p = 0; for (let i = 0; i < Math.min(d.length, C.sampleRate * .2); i++) if (Math.abs(d[i]) > m) { m = Math.abs(d[i]); p = i; } off = p / C.sampleRate; } if (wantM) S.music(wantM, true); if (wantA) S.amb(wantA, true); })();
+  },
+  set(k, v) { if (k) { V[k] = v; try { localStorage.setItem('bdb_som', JSON.stringify(V)); } catch (e) {} } if (!C) return; const t = C.currentTime; fxB.gain.setTargetAtTime(V.efeitos, t, .02); muB.gain.setTargetAtTime(V.musica * V.musica * .62, t, .02); amB.gain.setTargetAtTime(V.ambiente * .5, t, .02); },
+  // nome sem número sorteia uma variação sem repetir a última
+  play(n, o = {}) {
+    if (S.log) S.log.push(n); if (!C || !bank || V.efeitos <= 0) return; let k = n;
+    if (!IX[k]) { let c = 0; while (IX[n + c]) c++; if (!c) return; let i = Math.floor(Math.random() * c); if (c > 1 && i === rr[n]) i = (i + 1) % c; rr[n] = i; k = n + i; }
+    const [a, d] = IX[k], s = C.createBufferSource(), g = C.createGain(), t = C.currentTime + (o.delay || 0), r = (o.rate || 1) * (o.ui ? 1 : (.95 + Math.random() * .1) * lerpS()); s.buffer = bank; s.playbackRate.value = r; g.gain.value = (o.vol === undefined ? 1 : o.vol) * (o.ui ? 1 : .92 + Math.random() * .16); s.connect(g);
+    let last = g; if (o.x && C.createStereoPanner) { const p = C.createStereoPanner(); p.pan.value = Math.max(-.7, Math.min(.7, o.x)); g.connect(p); last = p; } last.connect(fxB); if (o.rev) { const q = C.createGain(); q.gain.value = o.rev; last.connect(q); q.connect(rev); } s.start(t, Math.max(0, off + a), d + .06);
+    if (o.duck) { duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(duck.gain.value, t); duck.gain.linearRampToValueAtTime(1 - o.duck, t + .015); duck.gain.setTargetAtTime(1, t + .1 + o.duck * .5, .25); }
+  },
+  async loop(kind, n, now, to, dur, cur) { if (!C) return cur; if (cur && cur.n === n) return cur; if (cur) { cur.g.gain.setTargetAtTime(0, C.currentTime, .35); const q = cur; setTimeout(() => { try { q.s.stop(); } catch (e) {} }, 1800); } if (!n) return null; const me = { n, g: C.createGain(), s: C.createBufferSource() }; const b = await load(n); if (!b) return null; me.s.buffer = b; me.s.loop = true; me.s.loopStart = PAD * .5; me.s.loopEnd = PAD * .5 + dur; me.g.gain.value = 0; me.g.gain.setTargetAtTime(1, C.currentTime, .4); me.s.connect(me.g); me.g.connect(to); me.s.start(C.currentTime, PAD * .5); return me; },
+  async music(n) { wantM = n; if (!C) return; const c = mus; if (c && c.n === n) return; mus = { n }; if (c && c.s) { c.g.gain.setTargetAtTime(0, C.currentTime, .35); setTimeout(() => { try { c.s.stop(); } catch (e) {} }, 1800); } if (!n) { mus = null; return; } const me = await S.loop('mus', n, 0, muB, LOOP.mus, null); if (wantM !== n) { if (me) me.s.stop(); return; } mus = me; },
+  async amb(n) { wantA = n; if (!C) return; const c = amb; if (c && c.n === n) return; amb = { n }; if (c && c.s) { c.g.gain.setTargetAtTime(0, C.currentTime, .35); setTimeout(() => { try { c.s.stop(); } catch (e) {} }, 1800); } if (!n) { amb = null; return; } rev.buffer = ir(n === 'amb_bar' ? .7 : n === 'amb_quadra' ? 1.6 : 1.2, n === 'amb_bar' ? .5 : .28); const me = await S.loop('amb', n, 0, amB, LOOP.amb, null); if (wantA !== n) { if (me) me.s.stop(); return; } amb = me; },
+  // a cada quadro: abafa quando está tonto ou no nocaute, coração quando está por um fio
+  tick(dt, st) { if (!C) return; slow = st.slow; lpf.frequency.setTargetAtTime(st.muffle ? 900 : 20000, C.currentTime, st.muffle ? .05 : .3); if (st.danger && V.efeitos > 0) { heart -= dt; if (heart <= 0) { heart = .85; S.play('coracao', { vol: .55 }); } } else heart = .3; },
+  pause(p) { if (C) { muB.gain.setTargetAtTime(p ? V.musica * V.musica * .2 : V.musica * V.musica * .62, C.currentTime, .1); amB.gain.setTargetAtTime(p ? 0 : V.ambiente * .5, C.currentTime, .1); } },
+  state: () => ({ on: !!C, st: C && C.state, bank: !!bank, off, mus: mus && mus.n, amb: amb && amb.n })
+};
+const lerpS = () => slow < 1 ? .82 : 1;
+document.addEventListener('visibilitychange', () => { if (C) document.hidden ? C.suspend() : C.resume(); });
+})();
