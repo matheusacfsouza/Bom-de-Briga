@@ -53,16 +53,18 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 
 ## Visual 3D
 
-- Lutadores em 3D com músculo, roupa com dobra, tatuagem e sombra de verdade, gerados por código em `lutador3d.js` (usa a biblioteca livre three.js, em `three.min.js`). Não precisa de modelo, imagem nem programa pago.
+- Lutadores em 3D com corpo humano de verdade (pasta `corpo`): malha, pele, cabelos, roupas e tênis do MakeHuman/MPFB, pelo pacote HumanForge, licença CC0. O `lutador3d.js` veste, ilumina e anima (usa a biblioteca livre three.js, em `three.min.js`).
+- Socos e guarda usam captura de movimento de boxe da Carnegie Mellon University (mocap.cs.cmu.edu), de uso livre. Superman, cotovelada e chutes são animados por código.
+- Feridas aparecem no ponto em que o golpe encostou: vermelho, roxo, inchaço, corte e sangue. Somem quando começa outra luta.
 - Os cenários continuam sendo as imagens `fundo*.jpg`. O código põe por cima a luz, a profundidade, a chuva, a fumaça e os reflexos no chão.
 - Cada cenário tem objetos que quebram quando alguém cai perto ou leva golpe pesado perto.
 - No vestiário dá pra girar o lutador arrastando o dedo nele. Peças: Pescoço > Corrente e Tatuagem (um braço, dois braços, peito e costas, fechado).
 - Se o celular ficar lento, a resolução do 3D baixa sozinha e, se precisar, o reflexo e a sombra projetada saem. Se não tiver WebGL, o jogo volta pro desenho antigo.
-- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json`, `som.js`, a pasta `som` e os arquivos `.woff2` (letras Anton e Barlow Condensed, de uso livre) e as imagens.
+- Pra funcionar precisam estar juntos na pasta: `index.html`, `lutador3d.js`, `three.min.js`, `version.json`, `som.js`, a pasta `som`, a pasta `corpo` e os arquivos `.woff2` (letras Anton e Barlow Condensed, de uso livre) e as imagens.
 
 ## Som, movimento e telas
 
-- `som/golpes.mp3` tem todos os efeitos numa faixa só; `som.js` sabe onde cada um começa. Ambientes (rua, bar, laje, quadra) e músicas (menu e luta) são arquivos separados. Tudo foi criado por código para o jogo.
+- `som/golpes.mp3` tem todos os efeitos numa faixa só; `som.js` sabe onde cada um começa. Ambientes (rua, bar, laje, quadra) e músicas (menu e luta) são arquivos separados. Ambientes e músicas foram criados por código. Os golpes misturam sons criados por código com gravações livres (CC0): Impact Sounds, da Kenney (kenney.nl), e o pacote de 150 efeitos do OpenGameArt.
 - Opções > volumes separados de golpes, música e ambiente, vibração e tela cheia.
 - Os lutadores usam molas em cada junta e pés plantados no chão. A queda pode ser de costas ou de frente, e cada uma tem o seu jeito de levantar (1,5 segundo, sem levar dano).
 - 9 em cada 10 adversários são destros.
