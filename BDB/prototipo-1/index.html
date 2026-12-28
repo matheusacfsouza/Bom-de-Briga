@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-020956"></script>
+<script src="som.js?v=20261228-024833"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-020956"></script>
+<script src="lutador3d.js?v=20261228-024833"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-020956'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-024833'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -419,9 +419,9 @@ function hurtPart(def, part, dmg) {
 }
 // o punho, cotovelo ou pé encostou? null = ainda não
 function encosta(f, o, h, kind) {
-  const d = Math.abs(f.x - o.x); if (d > (f.atk.reach || 265) + 60) return null;
+  const d = Math.abs(f.x - o.x); if (d > (f.atk.reach || 265) + 140) return null;
   const g = G3.on && G3.folga ? G3.folga(f, o, h.part, kind, h.side || 'L', h.name) : null; if (!g) return d <= (f.atk.reach || 265) ? {} : null;
-  return g.f <= (f.atk.special ? 10 : f.atk.lunge ? 9 : 5) ? g.p : null;
+  f.atk.perto = !f.atk.perto || g.f < f.atk.perto.f ? g : f.atk.perto; return g.f <= (f.atk.special ? 12 : 9) ? g.p : null;
 }
 function resolveHit(att, def, h, special, cp) {
   if (special && att.atk && att.atk.hits) h = { ...h };
@@ -554,13 +554,13 @@ function updFighter(f, dt) {
         break;
       }
       if (!a.wh && f.t > a.st - .06) { a.wh = 1; snd(a.kind === 'k' ? 'ventoC' : a.strong ? 'ventoF' : 'vento', f.x, { vol: a.strong ? .8 : .5 }); if (a.strong || Math.random() < .5) snd('sopro', f.x, { vol: a.strong ? .7 : .4, rate: f.voz }); if (a.strong) snd('pano', f.x, { vol: .4 }); }
-      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 124 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 200 : 180); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.name === 'COTOVELADA' ? 520 : a.name === 'UPPERCUT' ? 420 : a.strong ? 330 : 420) * dt); }
+      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 124 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 196 : 172); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.name === 'COTOVELADA' ? 680 : a.name === 'UPPERCUT' ? 560 : a.strong ? 480 : 560) * dt); }
       if (a.lunge && f.t > a.st * .45 && f.t < a.st + a.ac && Math.abs(o.x - f.x) > MIND + 20) f.x += f.face * a.lunge * dt;
       // peso: puxa pra trás além da conta, explode, passa do ponto e só depois volta pra guarda
       const pw = a.strong ? .3 : .12;
       if (f.t >= a.st && !f.hitDone) {
         if (!a.foi) { a.foi = 1; f.x += f.face * 3; f.glow = 0; if (o.st === 'dodge' && o.t < .24 && Math.abs(f.x - o.x) <= a.reach) { f.hitDone = 1; resolveHit(f, o, a, false); } }
-        if (!f.hitDone) { const c = encosta(f, o, a, a.kind); if (c) { f.hitDone = 1; resolveHit(f, o, a, false, c); } else if (f.t > a.st + a.ac + (a.name === 'RASTEIRA' ? .2 : a.lunge ? .1 : .06)) f.hitDone = 1; }
+        if (!f.hitDone) { const c = encosta(f, o, a, a.kind); if (c) { f.hitDone = 1; resolveHit(f, o, a, false, c); } else if (f.t > a.st + a.ac + (a.name === 'RASTEIRA' ? .2 : .1)) { f.hitDone = 1; if (a.perto && a.perto.f <= 18) resolveHit(f, o, a, false, a.perto.p); } }
         if (f.st !== 'attack') break;
       }
       if (f.t < a.st) { const k = f.t / a.st; tgt = mixPose(POSE[a.a], POSE[a.w], 1 + pw * Math.sin(Math.min(1, k * 1.15) * Math.PI)); rate = a.strong ? 20 : 32; if (k > .82) { tgt = mixPose(POSE[a.w], POSE[a.a], .35); rate = 40; } }
