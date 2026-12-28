@@ -26,7 +26,7 @@ def body():
     for i,nm in enumerate(NM):
         part[i]=0 if nm in('Head','Neck') else 2 if nm.startswith(('LeftArm','LeftFore','LeftHand')) else 3 if nm.startswith(('RightArm','RightFore','RightHand')) else 4 if nm.startswith(('LeftUp','LeftLeg','LeftFoot','LeftToe')) else 5 if nm.startswith(('RightUp','RightLeg','RightFoot','RightToe')) else 1
     # 6 = mão, 7 = pé (região)
-    reg=np.array([6 if 'Hand' in nm else 7 if nm.endswith(('Foot','ToeBase')) else 8 if nm.endswith('ForeArm') else 0 for nm in NM])[dom]
+    reg=np.array([9 if any(('Hand'+f+k) in nm for f in('Index','Middle','Ring','Pinky') for k in '23') or 'HandThumb3' in nm else 6 if 'Hand' in nm else 7 if nm.endswith(('Foot','ToeBase')) else 8 if nm.endswith('ForeArm') else 0 for nm in NM])[dom]
     return dict(p=V,n=n,uv=at['TEXCOORD_0'],si=si,sw=sw,f=F,d=V2-V,part=part[dom],reg=reg)
 PIE['corpo']=body()
 def proxy(key,sel=None,head=False):

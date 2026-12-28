@@ -6,3 +6,6 @@ Scripts que montam os arquivos da pasta `corpo`, os movimentos e os sons. O jogo
 - `tex.py`: monta as texturas.
 - `mocap.py`: tira os socos dos arquivos da CMU.
 - `som.py`: monta `golpes.wav`.
+
+- `tatu.py`: monta a folha de tatuagens (`corpo/tatu.webp`).
+- `exp2.py`: também gera as roupas feitas em cima do corpo (short, bermuda, calça, vale-tudo e rash guard).

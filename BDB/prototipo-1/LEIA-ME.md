@@ -25,7 +25,7 @@ Luta de rua 2D, visão de lado, contra a IA. Feito pra celular deitado.
 
 ## Regras
 - **Fôlego:** golpes, avanço e esquiva gastam (correr não). Volta sozinho quando você para de atacar. Tronco machucado diminui o fôlego máximo.
-- **Defesa:** ficar parado defende cabeça e tronco, mas não as pernas (chute baixo sempre entra, a não ser com esquiva). Golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
+- **Defesa:** ficar parado defende cabeça e tronco, mas não as pernas (chute baixo sempre entra, a não ser com esquiva). Os braços sobem sozinhos pra cobrir a cabeça ou descem pra cobrir o corpo, conforme o golpe que vem. Golpe defendido gasta o fôlego de quem defende. Se zerar, a guarda quebra e o lutador fica tonto.
 - **Vida por partes:** cabeça, tronco, braço esq, braço dir, perna esq e perna dir, mostradas no bonequinho colorido embaixo do fôlego.
   - Braço ou perna zerados: o botão daquele golpe trava.
   - De frente um pro outro: golpe com o lado esquerdo acerta o lado direito do oponente (e vice-versa). Chute baixo machuca a perna desse lado; soco defendido machuca o braço desse lado. Com esse braço zerado, o soco passa pela defesa.
@@ -54,7 +54,9 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 ## Visual 3D
 
 - Lutadores em 3D com corpo humano de verdade (pasta `corpo`): malha, pele, cabelos, roupas e tênis do MakeHuman/MPFB, pelo pacote HumanForge, licença CC0. O `lutador3d.js` veste, ilumina e anima (usa a biblioteca livre three.js, em `three.min.js`).
-- Socos e guarda usam captura de movimento de boxe da Carnegie Mellon University (mocap.cs.cmu.edu), de uso livre. Superman, cotovelada e chutes são animados por código.
+- Socos e guarda usam captura de movimento de boxe da Carnegie Mellon University (mocap.cs.cmu.edu), de uso livre. Os chutes também partem de movimentos gravados da CMU. Superman e cotovelada são animados por código.
+- Cabelo e barba são fios em camadas; short, bermuda, calça, vale-tudo e rash guard são feitos em cima do próprio corpo.
+- Tatuagens (`corpo/tatu.webp`): leão, águia, asas e oriental, desenhos gerados no Canva.
 - Feridas aparecem no ponto em que o golpe encostou: vermelho, roxo, inchaço, corte e sangue. Somem quando começa outra luta.
 - Os cenários continuam sendo as imagens `fundo*.jpg`. O código põe por cima a luz, a profundidade, a chuva, a fumaça e os reflexos no chão.
 - Cada cenário tem objetos que quebram quando alguém cai perto ou leva golpe pesado perto.

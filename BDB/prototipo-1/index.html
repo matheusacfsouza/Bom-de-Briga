@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261227-003354"></script>
+<script src="som.js?v=20261227-225703"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261227-003354"></script>
+<script src="lutador3d.js?v=20261227-225703"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261227-003354'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261227-225703'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -197,21 +197,21 @@ function snd(n, x, o = {}) { SOM.play(n, { ...o, x: x === undefined ? 0 : (x - c
 // ================= roupas =================
 const OPT = {
   pele: ['#f1c9a5', '#e0ac7e', '#c68a5a', '#8d5a36', '#5c3a22'],
-  cabelo: [['careca', 'Careca'], ['curto', 'Curto'], ['black', 'Black'], ['moicano', 'Moicano'], ['rabo', 'Rabo'], ['tranca', 'Nagô']],
-  corCabelo: ['#1b1512', '#4a2c1a', '#8a5a32', '#d6b25e', '#b8b8b8', '#c8432b'],
-  rosto: [['nada', 'Nada'], ['barba', 'Barba'], ['bigode', 'Bigode'], ['cavanhaque', 'Cavanhaque']],
+  cabelo: [['careca', 'Careca'], ['raspado', 'Máquina 1'], ['curto', 'Degradê'], ['topete', 'Topete'], ['cacheado', 'Cacheado'], ['black', 'Black'], ['tranca', 'Nagô'], ['dread', 'Dread'], ['moicano', 'Moicano'], ['rabo', 'Rabo']],
+  corCabelo: ['#1b1512', '#4a2c1a', '#8a5a32', '#d6b25e', '#ece0c2', '#b8b8b8', '#c8432b'],
+  rosto: [['nada', 'Sem barba'], ['porfazer', 'Por fazer'], ['barba', 'Barba cheia'], ['barbona', 'Barbona'], ['cavanhaque', 'Cavanhaque'], ['bigode', 'Bigode']],
   cabeca: [['nada', 'Nada'], ['bone', 'Boné pra trás'], ['bandana', 'Bandana'], ['touca', 'Touca']],
   corCabeca: ['#1b1512', '#c8432b', '#2f6bd1', '#f3ead7', '#3f8a3a', '#ffcf3a'],
-  cima: [['sem', 'Sem camisa'], ['regata', 'Regata'], ['camiseta', 'Camiseta'], ['time', 'Camisa listrada'], ['moletom', 'Moletom']],
+  cima: [['sem', 'Sem camisa'], ['regata', 'Regata'], ['camiseta', 'Camiseta'], ['time', 'Camisa de time'], ['rash', 'Rash guard'], ['moletom', 'Moletom']],
   corCima: ['#f3ead7', '#1b1512', '#c8432b', '#2f6bd1', '#3f8a3a', '#ffcf3a', '#7a4fa0', '#e07a2e'],
-  baixo: [['bermuda', 'Bermuda'], ['jeans', 'Calça jeans'], ['shortluta', 'Short de luta'], ['moletom', 'Calça moletom']],
+  baixo: [['shortluta', 'Short de luta'], ['valetudo', 'Vale-tudo'], ['bermuda', 'Bermuda'], ['jeans', 'Calça jeans'], ['moletom', 'Calça moletom']],
   corBaixo: ['#2c4a7a', '#1b1512', '#6b6b6b', '#c8432b', '#3f6a3a', '#f3ead7', '#8a5a32'],
   pes: [['descalco', 'Descalço'], ['chinelo', 'Chinelo'], ['tenis', 'Tênis']],
   corPes: ['#f3ead7', '#1b1512', '#c8432b', '#2f6bd1', '#ffcf3a', '#3f8a3a'],
   pescoco: [['nada', 'Nada'], ['corrente', 'Corrente']],
   corPescoco: ['#ffcf3a', '#cfd6de', '#c98a5a'],
-  tattoo: [['nada', 'Nada'], ['braco', 'Um braço'], ['bracos', 'Dois braços'], ['peito', 'Peito e costas'], ['tudo', 'Fechado']],
-  maos: [['nada', 'Nada'], ['faixa', 'Faixa'], ['luva', 'Luva sem dedo']]
+  tattoo: [['nada', 'Nada'], ['braco', 'Leão no braço'], ['oriental', 'Oriental no braço'], ['bracos', 'Dois braços'], ['peito', 'Águia no peito'], ['costas', 'Asas nas costas'], ['perna', 'Oriental na perna'], ['tudo', 'Corpo fechado']],
+  maos: [['nada', 'Nada'], ['faixa', 'Faixa'], ['luva', 'Luva de MMA']]
 };
 const ROWS = [
   ['pele', 'Pele', 'color'], ['cabelo', 'Cabelo', 'opt'], ['corCabelo', 'Cor do cabelo', 'color'], ['rosto', 'Rosto', 'opt'],
@@ -267,7 +267,7 @@ Object.assign(POSE, {
   elbW: { t: -6, hd: -4, fa: [20, 140], ba: [22, 130], fl: [24, -18], bl: [-22, -12] },
   elbA: { t: 24, hd: 2, fa: [100, 150], ba: [22, 130], fl: [32, -12], bl: [-28, -8] },
   upW: { t: 14, hd: -2, fa: [10, 60], ba: [22, 125], fl: [36, -50], bl: [-26, -40] },
-  upA: { t: -14, hd: -8, fa: [86, 70], ba: [22, 125], fl: [24, -10], bl: [-20, -6] },
+  upA: { t: -8, hd: -10, fa: [78, 84], ba: [22, 125], fl: [24, -10], bl: [-20, -6] },
   bodyW: { t: -4, hd: -4, fa: [20, 110], ba: [22, 125], fl: [40, -60], bl: [-28, -46] },
   bodyA: { t: 30, hd: -6, fa: [74, 6], ba: [20, 130], fl: [50, -76], bl: [-34, -56] },
   voaW: { t: 6, hd: 0, fa: [40, 110], ba: [20, 125], fl: [40, -80], bl: [-30, -60] },
@@ -302,7 +302,7 @@ Object.assign(POSE, {
   hitLegB: { t: 16, hd: -4, fa: [40, 74], ba: [-20, 60], fl: [36, -48], bl: [-6, -96], r: -12, fab: 30, bab: 36 }
 });
 if (window.G3) { Object.assign(POSE.block, { t: 13, hd: 2, fa: [38, 122], ba: [24, 136], fl: [38, -46], bl: [-16, -44], la: 9, lb: 13 }); Object.assign(POSE.guard, { t: 15, hd: 0, fa: [44, 104], ba: [26, 124], fl: [36, -38], bl: [-18, -34], la: 8, lb: 11 }); }
-if (window.G3) { Object.assign(POSE.block, { t: 11, hd: 0, fa: [44, 108], ba: [16, 142], fl: [34, -40], bl: [-26, -34], la: 8, lb: 13, y: 0 }); Object.assign(POSE.guard, { t: 12, hd: -2, fa: [48, 98], ba: [18, 136], fl: [34, -36], bl: [-26, -30] }); }
+if (window.G3) { Object.assign(POSE.block, { t: 15, hd: 4, fa: [52, 68], ba: [34, 132], fl: [36, -42], bl: [-34, -28], la: 8, lb: 15, y: 3 }); Object.assign(POSE.guard, { t: 16, hd: 2, fa: [50, 72], ba: [32, 134], fl: [36, -40], bl: [-34, -26] }); }
 POSE.stand = { t: 1, hd: -1, fa: [9, 17], ba: [3, 21], fl: [6, -7], bl: [-7, -5], y: 2, fab: 15, bab: 16, ffb: 10, bfb: 10 };
 if (window.G3) G3.POSE = POSE;
 const XK = Object.keys(G3.XD || {});
@@ -477,6 +477,10 @@ function pop(x, y, txt, col, dur, size, replace) {
 
 function updFighter(f, dt) {
   const o = foe(f);
+  { const a = o.st === 'attack' && o.atk; let p = null, l = 'E';
+    if (a && blocking(f) && Math.abs(o.x - f.x) < (a.reach || 265) + 70) { const vivo = a.special ? o.hitDone < a.hits.length : o.t < a.st + a.ac, h = a.special ? a.hits[Math.min(o.hitDone, a.hits.length - 1)] : a; if (vivo && (h.part === 'cabeca' || h.part === 'tronco')) { p = h.part; l = a.side ? (a.side === 'L' ? 'D' : 'E') : f.parts.bracoE > 0 ? 'E' : 'D'; } }
+    if (f.st === 'hit' && f.t > .09 && f.hitPart !== 'pernas') { p = f.hitPart; l = f.hitOpp || 'E'; }
+    if (p) f.cobre = { p, l, t: .32 }; else if (f.cobre && ((f.cobre.t -= dt) <= 0 || !(f.st === 'idle' || f.st === 'blockstun' || f.st === 'hit'))) f.cobre = null; }
   f.t += dt; f.parryT += dt; f.restT += dt; if (f.lowT > 0) f.lowT -= dt;
   if (f.tauntCd > 0) f.tauntCd -= dt; if (f.squash > 0) f.squash -= dt; if (f.say) { f.say.t -= dt; if (f.say.t <= 0) f.say = null; }
   if (f.glow > 0 && !(f.st === 'attack' && f.atk && f.atk.strong && f.t < f.atk.st)) f.glow = Math.max(0, f.glow - dt * 5);
@@ -531,7 +535,7 @@ function updFighter(f, dt) {
         break;
       }
       if (!a.wh && f.t > a.st - .06) { a.wh = 1; snd(a.kind === 'k' ? 'ventoC' : a.strong ? 'ventoF' : 'vento', f.x, { vol: a.strong ? .8 : .5 }); if (a.strong || Math.random() < .5) snd('sopro', f.x, { vol: a.strong ? .7 : .4, rate: f.voz }); if (a.strong) snd('pano', f.x, { vol: .4 }); }
-      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 150 : a.kind === 'k' ? 200 : 180); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.strong ? 330 : 420) * dt); }
+      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 138 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 200 : 180); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.strong ? 330 : 420) * dt); }
       if (a.lunge && f.t > a.st * .45 && f.t < a.st + a.ac && Math.abs(o.x - f.x) > MIND + 20) f.x += f.face * a.lunge * dt;
       // peso: puxa pra trás além da conta, explode, passa do ponto e só depois volta pra guarda
       const pw = a.strong ? .3 : .12;
@@ -569,7 +573,8 @@ function walkPose(f, run) {
 }
 function separate() {
   const d = E.x - P.x;
-  if (d < MIND) { const push = (MIND - d) / 2; P.x -= push; E.x += push; if (P.x < ARENA.l) { E.x += ARENA.l - P.x; P.x = ARENA.l; } if (E.x > ARENA.r) { P.x -= E.x - ARENA.r; E.x = ARENA.r; } }
+  let mn = MIND; for (const f of [P, E]) if (f.st === 'attack' && f.atk && (f.atk.name === 'UPPERCUT' || f.atk.name === 'COTOVELADA')) { const a = f.atk, k = f.t < a.st ? f.t / a.st : f.t < a.st + a.ac ? 1 : Math.max(0, 1 - (f.t - a.st - a.ac) / a.rc); mn = Math.min(mn, MIND - 38 * k); }
+  if (d < mn) { const push = (mn - d) / 2; P.x -= push; E.x += push; if (P.x < ARENA.l) { E.x += ARENA.l - P.x; P.x = ARENA.l; } if (E.x > ARENA.r) { P.x -= E.x - ARENA.r; E.x = ARENA.r; } }
 }
 
 // ================= IA =================
@@ -1384,7 +1389,7 @@ function buildVest() {
   const cat = VCATS.find((c) => c.id === vCat), box = $('vrows'), cols = $('vcolors'); box.innerHTML = ''; cols.innerHTML = ''; const grid = el('div', 'vitems'); box.appendChild(grid);
   const cores = (key, title) => { cols.appendChild(el('span', 'vnote', title)); const row = el('div', 'chips'); for (const c of OPT[key]) { const b = el('button', 'sw' + (my.outfit[key] === c ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', title + ' ' + c); b.onclick = () => { my.outfit[key] = c; saveMe(); buildVest(); }; row.appendChild(b); } cols.appendChild(row); setTimeout(() => cols.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); };
   if (cat.special) { const pb = card(vPicked === 'pele', 'Cor da pele', { ...my.outfit }, 'busto'); pb.onclick = () => { vPicked = vPicked === 'pele' ? null : 'pele'; buildVest(); }; grid.appendChild(pb); for (const [v, t] of [['destro', 'Destro'], ['canhoto', 'Canhoto']]) { const b = card(my.lado === v, t, { ...my.outfit }, v === 'destro' ? 'maos' : 'maosE'); b.onclick = () => { my.lado = v; saveMe(); buildVest(); }; grid.appendChild(b); } const n = el('span', 'vnote', 'Os golpes do lado forte dão 10% a mais de dano.'); n.style.marginTop = '9px'; box.appendChild(n); if (vPicked === 'pele') cores('pele', 'Cor da pele'); return; }
-  for (const [v, t] of OPT[cat.opt]) { const to = { ...my.outfit, [cat.opt]: v }; if (cat.opt === 'cabelo') to.cabeca = 'nada'; if (cat.opt === 'tattoo') to.cima = 'sem'; const b = card(my.outfit[cat.opt] === v, t, to, cat.opt === 'cabeca' ? 'cabelo' : cat.opt); b.onclick = () => { my.outfit[cat.opt] = v; vPicked = v; saveMe(); buildVest(); }; grid.appendChild(b); }
+  for (const [v, t] of OPT[cat.opt]) { const to = { ...my.outfit, [cat.opt]: v }; if (cat.opt === 'cabelo') to.cabeca = 'nada'; if (cat.opt === 'tattoo') to.cima = 'sem'; if (cat.opt === 'tattoo' && v === 'perna') to.baixo = 'shortluta'; const b = card(my.outfit[cat.opt] === v, t, to, cat.opt === 'cabeca' ? 'cabelo' : cat.opt === 'tattoo' && (v === 'costas' || v === 'perna') ? v : cat.opt); b.onclick = () => { my.outfit[cat.opt] = v; vPicked = v; saveMe(); buildVest(); }; grid.appendChild(b); }
   if (cat.color && vPicked && vPicked === my.outfit[cat.opt] && !(cat.noColor || []).includes(vPicked)) cores(cat.color, cat.colorName + ': ' + OPT[cat.opt].find((x) => x[0] === vPicked)[1].toLowerCase());
 }
 $('vname').addEventListener('input', (e) => { my.name = e.target.value.trim() || 'Você'; saveMe(); });

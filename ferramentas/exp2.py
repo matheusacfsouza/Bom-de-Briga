@@ -26,6 +26,35 @@ jean=inflate(jean,lambda p:.55*ss(4,10,p[:,1]))
 base2=inflate(jean,.6)
 PIE['bermuda']=legx(base2,-88,5.2);PIE['short']=legx(base2,-46,6.5)
 PIE['calca']=renorm(inflate(jean,lambda p:.8+1.5*ss(0,-40,p[:,1])-1.4*ss(-125,-142,p[:,1])))
+
+# ================= roupas costuradas em cima do próprio corpo (não vazam pele) =================
+def casca(y0,y1,off,it=16,bra=False,fl=0,yf=None,nome=''):
+    c=PIE['corpo'];p=c['p'];arm=(c['part']==2)|(c['part']==3);ok=(p[:,1]<y0+5)&(p[:,1]>y1-5)&(c['part']!=0)
+    ok&= (True if bra else ~arm)&~np.isin(c['reg'],(6,9))
+    f=c['f'][ok[c['f']].all(1)];n=mh.max()+1;fw=mh[f];ed=np.unique(np.sort(np.vstack([fw[:,[0,1]],fw[:,[1,2]],fw[:,[2,0]]]),1),axis=0)
+    e_all=np.sort(np.vstack([fw[:,[0,1]],fw[:,[1,2]],fw[:,[2,0]]]),1);u,ct=np.unique(e_all,axis=0,return_counts=True);bd=np.unique(u[ct==1])
+    P=np.zeros((n,3));P[mh]=p;O=P.copy();W=np.zeros((n,len(BN)));tmp=np.zeros((len(p),len(BN)))
+    for k in range(4): np.add.at(tmp,(np.arange(len(p)),c['si'][:,k].astype(int)),c['sw'][:,k].astype(float)/255)
+    W[mh]=tmp;dg=np.bincount(ed.ravel(),minlength=n)[:,None]+1e-9;mv=np.ones((n,1));mv[bd]=0
+    for _ in range(it):
+        a=np.zeros_like(P);np.add.at(a,ed[:,0],P[ed[:,1]]);np.add.at(a,ed[:,1],P[ed[:,0]]);P+=(a/dg-P)*.55*mv
+    for _ in range(3 if fl else 6):
+        a=np.zeros_like(W);np.add.at(a,ed[:,0],W[ed[:,1]]);np.add.at(a,ed[:,1],W[ed[:,0]]);W+=(a/dg-W)*.5*mv
+    N_=norms(P[mh],f,mh);Nw=np.zeros((n,3));Nw[mh]=N_
+    d=off(P);Q=P+Nw*d[:,None];falta=.7-((Q-O)*Nw).sum(1);Q+=Nw*np.clip(falta,0,8)[:,None]
+    if fl:
+        yc=yf if yf is not None else y1;pp=np.zeros(n);pp[mh]=c['part'];z=np.where(pp==4,-1,np.where(pp==5,1,np.sign(Q[:,2])));k=fl*ss(-8,yc,Q[:,1]);q=Q[:,[0,2]]-np.stack([np.zeros(n)+1.5,z*17.5],1);q/=np.linalg.norm(q,axis=1,keepdims=True)+1e-6;az=np.arctan2(q[:,1]*z,q[:,0])
+        fd=1+.30*np.sin(az*3+z*.8+Q[:,1]*.03)+.16*np.sin(az*7+z*2);k=k*fd*np.where(np.abs(Q[:,2])<7,.75,1);Q[:,0]+=q[:,0]*k;Q[:,2]+=q[:,1]*k
+        hw=np.clip(.6*ss(-14,yc,Q[:,1]),0,1)*(1-.8*ss(.8,2.,np.abs(az)));W*=(1-hw)[:,None];W[:,BI['cufL']]+=hw*(z<0);W[:,BI['cufR']]+=hw*(z>=0)
+    D=W[mh];o=np.argsort(-D,1)[:,:4];w=np.take_along_axis(D,o,1);w/=np.maximum(w.sum(1,keepdims=True),1e-9);qw=np.round(w*255).astype(int);qw[:,0]+=255-qw.sum(1)
+    _m=c['part'];print('CRUZA',(((_m==4)&(c['p'][:,2]>0))|((_m==5)&(c['p'][:,2]<0))).sum(),((_m==4)&(c['p'][:,2]<0)).sum());e=dict(p=Q[mh],uv=c['uv'],si=o.astype('u1'),sw=qw.astype('u1'),f=f,d=np.zeros_like(p),we=mh);e['n']=norms(e['p'],f,mh);e=compact(e);e=clip(e,y1)
+    e['p']=e['p']*[1,-1,1];e=clip(e,-y0);e['p']=e['p']*[1,-1,1];return renorm(e)
+cos_=lambda a,b_:lambda P:a+(b_-a)*ss(12,-10,P[:,1])
+PIE['short']=casca(15.5,-60,lambda P:1.1+1.5*ss(9,-6,P[:,1]),18,fl=5.0,yf=-56)
+PIE['bermuda']=casca(14.5,-96,lambda P:1.2+1.9*ss(9,-8,P[:,1]),20,fl=4.6,yf=-92)
+PIE['calca']=casca(14.5,-149,lambda P:1.2+2.3*ss(9,-8,P[:,1])-2.0*ss(-122,-136,P[:,1])+1.2*ss(-100,-124,P[:,1])*ss(-138,-128,P[:,1]),20)
+PIE['sunga']=casca(13.,-52,lambda P:.75+0*P[:,1],3)
+PIE['rash']=casca(101,-6,lambda P:.75+0*P[:,1],2,bra=True)
 _t=compact(proxy('clothes-shoes02'));_t['p']=_t['p']*[1,-1,1];_t=clip(_t,142);_t['p']=_t['p']*[1,-1,1];PIE['tenis']=renorm(inflate(_t,.25));print('tenis',PIE['tenis']['p'].min(0),PIE['tenis']['p'].max(0))
 for k,h in (('curto','short04'),('curto2','short02'),('black','afro01'),('rabo','ponytail01')): PIE[k]=compact(proxy('hair-'+h,head=False))
 PIE['sobr']=compact(proxy('eyebrows-eyebrow001',head=True))

@@ -26,7 +26,24 @@ for f in('14_01','14_02','14_03','13_17','13_18','17_10'):
 best.sort();print(best[:10])
 _,_,f,a,_,_=[b for b in best if b[5]>5][0]
 N_,P,R=get(f);fw=(P['LeftFoot']-P['RightFoot'])[a:a+300].mean(0);print(f,a);o=feat(f,a,a+340,'Left',a,fw);o={k:v[::4] for k,v in o.items() if k!='p'};d=enc(o);n=75;x=np.linspace(0,1,10)[:,None];d[:10]=d[n:n+10]*(1-x)+d[:10]*x;CL['guarda']=dict(n=n,z=0,f=30,d=d[:n])
+
+def leg(f,q,s,pre,post):
+    _,P,R=get(f);a,b=q-int(pre*120),q+int(post*120)+1;fw=P[s+'Foot'][q]-P['Hips'][q];o=feat(f,a,b,s,q,fw);p=o.pop('p');S='Right' if s=='Left' else 'Left'
+    H=np.percentile(P['Hips'][:,1],80)-np.percentile(np.minimum(P['LeftFoot'][:,1],P['RightFoot'][:,1]),10)
+    fl=np.percentile(np.minimum(P['LeftFoot'][:,1],P['RightFoot'][:,1]),10)
+    hip=(p['LeftUpLeg']+p['RightUpLeg'])/2
+    ex=[]
+    for q_ in(s,S):
+        ex+=[nrm(p[q_+'Leg']-p[q_+'UpLeg']),nrm(p[q_+'Foot']-p[q_+'Leg']),nrm(p[q_+'ToeBase']-p[q_+'Foot'])]
+    sp=(hip-p[S+'Foot'])/H;y=(hip[:,1]-fl)/H-1
+    o['py']=y+1
+    e=enc(o);e=np.concatenate([e]+ex+[sp[:,0:1],sp[:,2:3]],1)[::2]
+    return dict(n=len(e),z=int(pre*60),f=60,d=e,k=s[0],vy=(y.min().round(2),y.max().round(2)))
+CL['baixo']=leg('143_24',621,'Right',.36,.4)
+CL['circB']=leg('135_07',773,'Right',.40,.42);CL['circF']=leg('135_07',443,'Left',.30,.42)
+CL['altoB']=leg('135_07',120,'Right',.40,.42);CL['altoF']=leg('135_07',1127,'Left',.30,.42)
+CL['lat']=leg('135_11',886,'Right',.34,.42);CL['voa']=leg('75_16',245,'Right',.42,.40)
 out={}
 for k,c in CL.items():
-    q=np.round(np.clip(c['d'],-1,1)*127).astype('i1');out[k]=[c['n'],c['z'],c['f'],base64.b64encode(q.tobytes()).decode()];print(k,q.shape,c['d'][:,-2:].min(0).round(2),c['d'][:,-2:].max(0).round(2))
+    d=c['d'].copy();q=np.round(np.clip(d,-1,1)*127).astype('i1');out[k]=[c['n'],c['z'],c['f'],base64.b64encode(q.tobytes()).decode(),q.shape[1],c.get('k','')];print(k,q.shape,c.get('vy',''),np.abs(d).max(0)[26:28].round(2),np.abs(d).max().round(2))
 open('js/mov.js','w').write('const MOV = '+json.dumps(out,separators=(',',':'))+';\n');import os;print(os.path.getsize('js/mov.js'))
