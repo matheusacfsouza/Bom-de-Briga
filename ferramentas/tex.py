@@ -16,7 +16,7 @@ def hair(nm,X,Y,S):
     # espalha cor pra dentro do transparente
     m=(a>40).astype('f4');w=cv2.GaussianBlur(m,(0,0),6)+1e-3;b=cv2.GaussianBlur(g.astype('f4')*m,(0,0),6)/w;g=np.where(a>40,g,b)
     A[Y:Y+S,X:X+S,:3]=g[...,None];A[Y:Y+S,X:X+S,3]=a;print(nm,f,g[a>128].mean())
-hair('short04',1024,0,512);hair('short02',1536,0,512);hair('afro01',1024,512,512);hair('ponytail01',1536,512,512)
+for h,X,Y in(('06',1024,0),('05',1536,0),('03',1024,512)): A[Y:Y+512,X:X+512,:3]=cv2.resize(cv2.imread(D+'textures/clothes-shoes%s_1k.jpg'%h),(512,512),interpolation=cv2.INTER_AREA)
 e=np.array(Image.open(sorted(glob.glob(D+'textures/eyebrows-eyebrow001*'))[0]).convert('RGBA').resize((256,256)));print(e[...,3].mean(),e[...,:3][e[...,3]>100].mean());A[1024:1280,1024:1280]=e
 Image.fromarray(np.dstack([A[...,2],A[...,1],A[...,0],A[...,3]])).save('pecas.webp',quality=86,method=6,exact=True)
 import os;print(os.path.getsize('pele.webp'),os.path.getsize('pecas.webp'))

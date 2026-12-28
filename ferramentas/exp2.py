@@ -55,16 +55,11 @@ PIE['bermuda']=casca(14.5,-96,lambda P:1.2+1.9*ss(9,-8,P[:,1]),20,fl=4.6,yf=-92)
 PIE['calca']=casca(14.5,-149,lambda P:1.2+2.3*ss(9,-8,P[:,1])-2.0*ss(-122,-136,P[:,1])+1.2*ss(-100,-124,P[:,1])*ss(-138,-128,P[:,1]),20)
 PIE['sunga']=casca(13.,-52,lambda P:.75+0*P[:,1],3)
 PIE['rash']=casca(101,-6,lambda P:.75+0*P[:,1],2,bra=True)
-_t=compact(proxy('clothes-shoes02'));_t['p']=_t['p']*[1,-1,1];_t=clip(_t,142);_t['p']=_t['p']*[1,-1,1];PIE['tenis']=renorm(inflate(_t,.25));print('tenis',PIE['tenis']['p'].min(0),PIE['tenis']['p'].max(0))
-for k,h in (('curto','short04'),('curto2','short02'),('black','afro01'),('rabo','ponytail01')): PIE[k]=compact(proxy('hair-'+h,head=False))
+for k,h in (('corrida','shoes06'),('sapato','shoes03')):
+    _t=compact(proxy('clothes-'+h));_t['p']=_t['p']*[1,-1,1];_t=clip(_t,141);_t['p']=_t['p']*[1,-1,1];PIE[k]=renorm(inflate(_t,.25));print(k,PIE[k]['p'].min(0),PIE[k]['p'].max(0),len(PIE[k]['f']))
 PIE['sobr']=compact(proxy('eyebrows-eyebrow001',head=True))
-for k in('curto','curto2','black','rabo'):
-    e=PIE[k]
-    if k=='rabo': # rabo balança
-        b_=ss(-14,-22,e['p'][:,0])*ss(140,128,e['p'][:,1]);sw=e['sw'].astype(int);si=e['si'].astype(int)
-        for i in range(len(b_)): t=int(255*b_[i]);si[i]=[BI['tail'],BI['hea'],0,0];sw[i]=[t,255-t,0,0]
-        e['si'],e['sw']=si.astype('u1'),sw.astype('u1')
-    else: e['si']=np.tile(np.array([BI['hea'],0,0,0],'u1'),(len(e['p']),1));e['sw']=np.tile(np.array([255,0,0,0],'u1'),(len(e['p']),1))
+for k in('sobr',):
+    e=PIE[k];e['si']=np.tile(np.array([BI['hea'],0,0,0],'u1'),(len(e['p']),1));e['sw']=np.tile(np.array([255,0,0,0],'u1'),(len(e['p']),1))
 # axila: alisa a malha e os pesos onde o braço encosta no tronco
 def axila(e,it=22):
     we=e['we'] if 'we' in e else mh;n=we.max()+1;f=we[e['f']];ed=np.vstack([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]);ed=np.unique(np.sort(ed,1),axis=0)
@@ -110,7 +105,7 @@ def put(a):
 for k,e in PIE.items():
     q=dict(n=len(e['p']),t=len(e['f']));q['p']=put(np.round(e['p']*128).clip(-32767,32767).astype('<i2'));q['N']=put(np.round(e['n']*127).astype('i1'));q['u']=put(np.round(np.clip(e['uv'],0,1)*65535).astype('<u2'));q['i']=put(e['si'].astype('u1'));q['w']=put(e['sw'].astype('u1'));q['f']=put(e['f'].astype('<u2'))
     dm=np.abs(e['d']).max();
-    if k in('corpo','curto','curto2','black','rabo','sobr'): q['ds']=float(dm/127);q['d']=put(np.round(e['d']/dm*127).astype('i1'))
+    if k in('corpo','sobr'): q['ds']=float(dm/127);q['d']=put(np.round(e['d']/dm*127).astype('i1'))
     if k=='corpo': q['a']=put(np.stack([e['part'],e['reg'],e['hid']],1).astype('u1'))
     idx[k]=q;print(k,q['n'],q['t'],round(float(dm),2))
 idx['cab']=dict(y0=102,dy=1.5,da=6,nr=len(YS),nc=len(AZ),r=np.round(tab,2).ravel().tolist())
