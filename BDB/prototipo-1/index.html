@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-014312"></script>
+<script src="som.js?v=20261228-015454"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-014312"></script>
+<script src="lutador3d.js?v=20261228-015454"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-014312'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-015454'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -201,6 +201,7 @@ function corNova(h) { if (PALETA.includes(h)) return h; const n = (s) => [1, 3, 
 const LISTRA = ['listrah', 'listrav', 'regatah', 'regatav'], SEMCOR = ['ouro', 'ouro2'];
 const OPT = {
   pele: ['#f1c9a5', '#e0ac7e', '#c68a5a', '#8d5a36', '#5c3a22'],
+  forma: [['magrelo', 'Magrelo'], ['medio', 'Peso Médio'], ['pancetta', 'Pancetta'], ['maromba', 'Maromba']],
   cabelo: [['careca', 'Careca'], ['raspado', 'Máquina 1'], ['curto', 'Degradê'], ['social', 'Social de lado'], ['topete', 'Topete'], ['pompadour', 'Pompadour'], ['franja', 'Franja curta'], ['tras', 'Pra trás'], ['moicano', 'Moicano'], ['mullet', 'Mullet'], ['cortina', 'Franja no meio'], ['cacheado', 'Cacheado'], ['black', 'Black'], ['tranca', 'Nagô'], ['dread', 'Dread'], ['rabo', 'Coque']],
   corCabelo: ['#1b1512', '#4a2c1a', '#8a5a32', '#d6b25e', '#ece0c2', '#b8b8b8', '#c8432b'],
   rosto: [['nada', 'Sem barba'], ['porfazer', 'Por fazer'], ['curta', 'Barba curta'], ['barba', 'Barba cheia'], ['barbona', 'Lenhador'], ['cavanhaque', 'Cavanhaque'], ['ancora', 'Âncora'], ['contorno', 'Contorno'], ['bigode', 'Bigode'], ['ferradura', 'Ferradura'], ['costeleta', 'Costeletas']],
@@ -218,7 +219,7 @@ const OPT = {
   maos: [['nada', 'Nada'], ['faixa', 'Faixa'], ['luva', 'Luva de MMA'], ['cortada', 'Luva cortada'], ['munhequeira', 'Munhequeira'], ['relogio', 'Relógio digital'], ['ouro', 'Relógio de ouro'], ['ouro2', 'Pulseira de ouro'], ['micanga', 'Miçangas']]
 };
 const ROWS = [
-  ['pele', 'Pele', 'color'], ['cabelo', 'Cabelo', 'opt'], ['corCabelo', 'Cor do cabelo', 'color'], ['rosto', 'Rosto', 'opt'],
+  ['forma', 'Forma física', 'opt'], ['pele', 'Pele', 'color'], ['cabelo', 'Cabelo', 'opt'], ['corCabelo', 'Cor do cabelo', 'color'], ['rosto', 'Rosto', 'opt'],
   ['cabeca', 'Na cabeça', 'opt'], ['corCabeca', 'Cor', 'color'], ['cima', 'Parte de cima', 'opt'], ['corCima', 'Cor', 'color'], ['corCima2', 'Cor secundária', 'color'], ['corMaos', 'Cor', 'color'],
   ['baixo', 'Parte de baixo', 'opt'], ['corBaixo', 'Cor', 'color'], ['pes', 'Pés', 'opt'], ['corPes', 'Cor', 'color'], ['maos', 'Mãos', 'opt'], ['tattoo', 'Tatuagem', 'opt'], ['pescoco', 'Pescoço', 'opt'], ['corPescoco', 'Cor', 'color'], ['corContas', 'Cor', 'color']
 ];
@@ -228,7 +229,7 @@ function randOutfit() {
   while (o.corCima2 === o.corCima) o.corCima2 = pick(PALETA);
   return o;
 }
-const DEF_OUTFIT = { pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', rosto: 'cavanhaque', cabeca: 'bone', corCabeca: '#d3202a', cima: 'regata', corCima: '#f4f1ea', corCima2: '#d3202a', baixo: 'bermuda', corBaixo: '#15275a', pes: 'chinelo', corPes: '#1f5fe0', maos: 'faixa', corMaos: '#f4f1ea', pescoco: 'corrente', corPescoco: '#ffcf3a', corContas: '#17171a', tattoo: 'braco' };
+const DEF_OUTFIT = { forma: 'medio', pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', rosto: 'cavanhaque', cabeca: 'bone', corCabeca: '#d3202a', cima: 'regata', corCima: '#f4f1ea', corCima2: '#d3202a', baixo: 'bermuda', corBaixo: '#15275a', pes: 'chinelo', corPes: '#1f5fe0', maos: 'faixa', corMaos: '#f4f1ea', pescoco: 'corrente', corPescoco: '#ffcf3a', corContas: '#17171a', tattoo: 'braco' };
 let my = { name: 'Você', lado: 'destro', outfit: { ...DEF_OUTFIT } };
 try { const s = JSON.parse(localStorage.getItem('bdb_me') || 'null'); if (s && s.outfit) { my = { name: s.name || 'Você', lado: s.lado === 'canhoto' ? 'canhoto' : 'destro', outfit: { ...DEF_OUTFIT, ...s.outfit } }; const o = my.outfit; if (!s.outfit.corMaos && o.maos !== 'faixa') o.corMaos = '#17171a'; for (const k of ['corCabeca', 'corCima', 'corCima2', 'corBaixo', 'corPes', 'corMaos']) o[k] = corNova(o[k]); if (!s.outfit.corCima2 && o.corCima2 === o.corCima) o.corCima2 = '#f4f1ea'; } } catch (e) {}
 function saveMe() { try { localStorage.setItem('bdb_me', JSON.stringify(my)); } catch (e) {} }
@@ -1411,7 +1412,7 @@ function buildVest() {
   for (const c of VCATS) { const b = el('button', c.id === vCat ? 'on' : '', c.name); b.onclick = () => { vCat = c.id; vPicked = null; buildVest(); }; tabs.appendChild(b); } tabs.scrollTop = ts; if (!keep) $('vmain').scrollTop = 0;
   const cat = VCATS.find((c) => c.id === vCat), box = $('vrows'), cols = $('vcolors'); box.innerHTML = ''; cols.innerHTML = ''; const grid = el('div', 'vitems'); box.appendChild(grid);
   const cores = (key, title) => { cols.appendChild(el('span', 'vnote', title + (nomeCor(my.outfit[key]) ? ' (' + nomeCor(my.outfit[key]).toLowerCase() + ')' : ''))); const row = el('div', 'chips'); for (const c of OPT[key]) { const b = el('button', 'sw' + (my.outfit[key] === c ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', title + ' ' + (nomeCor(c) || c)); b.onclick = () => { my.outfit[key] = c; saveMe(); buildVest(); }; row.appendChild(b); } cols.appendChild(row); setTimeout(() => cols.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); };
-  if (cat.special) { const pb = card(vPicked === 'pele', 'Cor da pele', { ...my.outfit }, 'busto'); pb.onclick = () => { vPicked = vPicked === 'pele' ? null : 'pele'; buildVest(); }; grid.appendChild(pb); for (const [v, t] of [['destro', 'Destro'], ['canhoto', 'Canhoto']]) { const b = card(my.lado === v, t, { ...my.outfit }, v === 'destro' ? 'maos' : 'maosE'); b.onclick = () => { my.lado = v; saveMe(); buildVest(); }; grid.appendChild(b); } const n = el('span', 'vnote', 'Os golpes do lado forte dão 10% a mais de dano.'); n.style.marginTop = '9px'; box.appendChild(n); if (vPicked === 'pele') cores('pele', 'Cor da pele'); return; }
+  if (cat.special) { for (const [v, t] of OPT.forma) { const b = card(my.outfit.forma === v, t, { ...my.outfit, forma: v, cima: 'sem', pescoco: 'nada' }, 'forma'); b.onclick = () => { my.outfit.forma = v; vPicked = null; saveMe(); buildVest(); }; grid.appendChild(b); } const pb = card(vPicked === 'pele', 'Cor da pele', { ...my.outfit }, 'busto'); pb.onclick = () => { vPicked = vPicked === 'pele' ? null : 'pele'; buildVest(); }; grid.appendChild(pb); for (const [v, t] of [['destro', 'Destro'], ['canhoto', 'Canhoto']]) { const b = card(my.lado === v, t, { ...my.outfit }, v === 'destro' ? 'maos' : 'maosE'); b.onclick = () => { my.lado = v; saveMe(); buildVest(); }; grid.appendChild(b); } const n = el('span', 'vnote', 'Os golpes do lado forte dão 10% a mais de dano.'); n.style.marginTop = '9px'; box.appendChild(n); if (vPicked === 'pele') cores('pele', 'Cor da pele'); return; }
   for (const [v, t] of OPT[cat.opt]) { const to = { ...my.outfit, [cat.opt]: v }; if (cat.opt === 'cabelo') to.cabeca = 'nada'; if (cat.opt === 'tattoo') to.cima = 'sem'; if (cat.opt === 'maos') to.cima = 'regata'; if (cat.opt === 'tattoo' && v === 'perna') to.baixo = 'shortluta'; const b = card(my.outfit[cat.opt] === v, t, to, cat.opt === 'cabeca' ? 'cabelo' : cat.opt === 'tattoo' && (v === 'costas' || v === 'perna') ? v : cat.opt === 'tattoo' && ['maori', 'oldschool', 'blackwork', 'aquarela', 'vermelha'].includes(v) ? 'tatb' : cat.opt === 'maos' && ['munhequeira', 'relogio', 'ouro', 'ouro2', 'micanga'].includes(v) ? 'pulso' : cat.opt); b.onclick = () => { my.outfit[cat.opt] = v; vPicked = v; saveMe(); buildVest(); }; grid.appendChild(b); }
   if (cat.color && vPicked && vPicked === my.outfit[cat.opt] && !(cat.noColor || []).includes(vPicked)) if (cat.opt === 'cima' && LISTRA.includes(vPicked)) { cores('corCima', 'Cor principal'); cores('corCima2', 'Cor secundária'); } else cores(cat.opt === 'pescoco' && vPicked === 'contas' ? 'corContas' : cat.color, cat.colorName + ': ' + OPT[cat.opt].find((x) => x[0] === vPicked)[1].toLowerCase());
 }
