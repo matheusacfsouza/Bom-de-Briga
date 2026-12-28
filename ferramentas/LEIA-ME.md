@@ -11,3 +11,4 @@ Scripts que montam os arquivos da pasta `corpo`, os movimentos e os sons. O jogo
 - `exp2.py`: também gera as roupas feitas em cima do corpo (short, bermuda, calça, vale-tudo e rash guard).
 
 - `tatu2.py`: monta `tatu2.webp` (maori, blackwork, tinta vermelha, old school, aquarela e cybersigilism) a partir das artes geradas no Canva.
+- `ambientes.py`: gera os sons de fundo dos cenários (sem chuva).

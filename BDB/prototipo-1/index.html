@@ -45,8 +45,8 @@ button.tile:active{transform:scale(.98);background:#232830}button.tile:active::a
 .sec h3{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--t2)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--pan)}
 .seg button{min-height:46px;font-size:19px;font-weight:700;color:var(--t2);text-transform:uppercase}.seg button.on{background:var(--tx);color:var(--ink)}
-.loc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.loc button{position:relative;height:min(19vh,76px);background:#1a1e25 center 55%/cover;text-align:left;padding:0 8px 6px;display:flex;align-items:flex-end;font-size:17px;font-weight:700;text-transform:uppercase;text-shadow:0 1px 3px #000}
+.loc{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.loc button{position:relative;height:min(9.4vh,42px);background:#1a1e25 center 55%/cover;text-align:left;padding:0 6px 4px;display:flex;align-items:flex-end;font-size:14px;line-height:1;white-space:nowrap;font-weight:700;text-transform:uppercase;text-shadow:0 1px 3px #000}
 .loc button::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0c0e11d9,#0c0e1133 70%)}.loc button span{position:relative}
 .loc button.on{box-shadow:0 0 0 3px var(--ac)}.loc button.on::before{background:linear-gradient(0deg,#0c0e11cc,#0c0e1100 70%)}
 .adv{display:flex;align-items:center;gap:12px;background:var(--pan);padding:8px 8px 8px 14px}.adv div{flex:1}.adv b{display:block;font:400 25px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.adv span{color:var(--t2);font-size:16px}
@@ -105,7 +105,7 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 @keyframes breathe{0%,100%{scale:1}50%{scale:1.07}}
 #hudbtns{position:fixed;left:50%;top:52px;transform:translateX(-50%);display:none}#pause{width:44px;height:38px;display:grid;place-items:center;opacity:.85}#pause svg{width:17px;height:17px;filter:drop-shadow(0 1px 3px #000)}
 #upd{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,#86cdf7,#6fe3f0);color:#06202c;font-weight:700;font-size:17px;padding:10px 22px;border-radius:30px;box-shadow:0 6px 20px #0009;display:none;text-align:center;max-width:90vw}#upd.on{display:block;animation:updIn .4s ease-out}#upd small{display:block;font-size:14px}@keyframes updIn{from{transform:translate(-50%,-30px);opacity:0}}
-@media (max-height:350px){.scr{padding-top:6px;padding-bottom:8px;gap:6px}.top{height:36px}h2{font-size:27px}.col{gap:6px}.sec h3{margin-bottom:3px;font-size:14px}.loc button{height:44px}.seg button{min-height:40px}.adv{padding:3px 4px 3px 12px}.adv b{font-size:21px}.adv .btn{min-height:42px}.btn.go{min-height:46px;font-size:22px}
+@media (max-height:350px){.scr{padding-top:6px;padding-bottom:8px;gap:6px}.top{height:36px}h2{font-size:27px}.col{gap:6px}.sec h3{margin-bottom:3px;font-size:14px}.loc button{height:30px;font-size:12.5px}.seg button{min-height:40px}.adv{padding:3px 4px 3px 12px}.adv b{font-size:21px}.adv .btn{min-height:42px}.btn.go{min-height:46px;font-size:22px}
 #bTa{width:108px;height:34px;bottom:calc(46vh + 3px)}#bTa .lb{font-size:16px}.vtabs button{min-height:38px}.opt{min-height:44px}.tile{padding:9px 11px}.tile .ic{display:none}.tile b{font-size:20px}#mGol span,#mOpc span{font-size:14px}.cart dl{gap:11px}.cart dd{font-size:23px}.cart dt{font-size:13px}
 #over h1{font-size:34px}#over.res h1{font-size:40px}#oSub{font-size:17px}#over:not(.res) .lst{width:min(60vw,430px);display:grid;grid-template-columns:1fr 1fr}#over:not(.res) .lst button:first-child{grid-column:1/3}.tb{font-size:15px;padding:5px 12px}.tb b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.boot::before{animation:none}}
@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-015454"></script>
+<script src="som.js?v=20261228-020956"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-015454"></script>
+<script src="lutador3d.js?v=20261228-020956"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-015454'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-020956'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -988,10 +988,12 @@ function drawFighter(f, x, scale, yaw) {
 // ================= desenho: cenário =================
 const BLD = Array.from({ length: 16 }, (_, i) => ({ x: i * 160 - 300, w: 120 + hash(i) * 70, h: 220 + hash(i + 9) * 260 }));
 // fundo pintado (fundo.jpg ao lado do index.html). Se não existir, usa o cenário desenhado.
-const BGS = ['fundo.jpg', 'fundo_bar.jpg', 'fundo_laje.jpg', 'fundo_quadra.jpg'].map((src) => { const im = new Image(); im.ok = false; im.onload = () => { im.ok = true; }; im.src = src + '?v=' + APP_VER; return im; });
+const BGS = ['fundo.jpg', 'fundo_bar.jpg', 'fundo_laje.jpg', 'fundo_quadra.jpg', 'fundo_praia.webp', 'fundo_feira.webp', 'fundo_metro.webp', 'fundo_academia.webp', 'fundo_posto.webp', 'fundo_ferro.webp'].map((src) => { const im = new Image(); im.ok = false; im.arq = src + '?v=' + APP_VER; return im; });
+function carregaBG(i) { const im = BGS[i]; if (!im || im.p) return im && im.p; return im.p = new Promise((fim) => { const ok = im.onload; im.onload = () => { im.ok = true; if (ok) ok(); if (stage === i && mode === 'fight' && introT > 0) { BGIMG = im; if (G3.on) G3.scene(i); SOM.amb(AMB[i]); } fim(); }; im.onerror = () => { im.p = null; fim(); }; im.src = im.arq; }); }
+async function carregaResto() { for (let i = 0; i < BGS.length; i++) await carregaBG(i); }
 let BGIMG = BGS[0], bgOk = false;
-function pickBG() { if (stage >= 0 && BGS[stage].ok) { BGIMG = BGS[stage]; bgOk = true; if (G3.on) G3.scene(stage); return; } const ok = BGS.filter((b) => b.ok); if (ok.length) { BGIMG = pick(ok); bgOk = true; } if (G3.on) G3.scene(BGS.indexOf(BGIMG)); }
-BGS[0].onload = () => { BGS[0].ok = true; if (!bgOk) { BGIMG = BGS[0]; bgOk = true; } };
+function pickBG() { if (stage >= 0) carregaBG(stage); if (stage >= 0 && BGS[stage].ok) { BGIMG = BGS[stage]; bgOk = true; if (G3.on) G3.scene(stage); return; } const ok = BGS.filter((b) => b.ok); if (ok.length) { BGIMG = pick(ok); bgOk = true; } if (G3.on) G3.scene(BGS.indexOf(BGIMG)); }
+BGS[0].onload = () => { BGS[0].ok = true; if (!bgOk) { BGIMG = BGS[0]; bgOk = true; } }; setTimeout(() => carregaBG(0), 0);
 function drawBG(cx) {
   if (bgOk) {
     const IH = 800, IW = IH * BGIMG.width / BGIMG.height, top = -IH * .82;
@@ -1353,11 +1355,11 @@ const demoF = mkFighter('', my.outfit, 'destro', 0, 1, false); let demoT = 0;
 const demoE = mkFighter('', randOutfit(), 'destro', 0, -1, false);
 G3.poseGuard = () => copyPose(POSE.guard);
 if (G3.init) { G3.init($('c3'), BGS); if (G3.load) G3.load(APP_VER).catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => G3.load(APP_VER))).catch((e) => { console.error(e); G3.on = false; $('c3').style.display = 'none'; }); }
-G3.ev = (k, a, b, c) => { const wet = BGS.indexOf(BGIMG) !== 1; if (mode !== 'fight' || introT > 0) return; if (k === 'passo') { snd(wet ? 'peM' : 'pe', a, { vol: clamp(.18 + b / 700, .18, .6) }); if (wet && b > 120) splash(a); } else if (b !== undefined) snd(a, b, { vol: c, rev: a === 'queda' ? .3 : 0, duck: a === 'queda' ? .4 : 0 }); };
+G3.ev = (k, a, b, c) => { const wet = [0, 2, 3].includes(BGS.indexOf(BGIMG)); if (mode !== 'fight' || introT > 0) return; if (k === 'passo') { snd(wet ? 'peM' : 'pe', a, { vol: clamp(.18 + b / 700, .18, .6) }); if (wet && b > 120) splash(a); } else if (b !== undefined) snd(a, b, { vol: c, rev: a === 'queda' ? .3 : 0, duck: a === 'queda' ? .4 : 0 }); };
 function frame(now) { SOM.tick(fdt, { slow: slowmo > 0 ? .5 : 1, muffle: mode === 'fight' && !paused && (cineT > .3 || (P && P.st === 'stun')), danger: mode === 'fight' && !paused && introT <= 0 && P && endT <= 0 && Math.min(P.parts.cabeca / PMAX.cabeca, P.parts.tronco / PMAX.tronco) < .25 }); rawMs = Math.min(100, now - last); fdt = Math.min(.05, rawMs / 1000); const dt = Math.min(.05, (now - last) / 1000); last = now; update(dt); render(); requestAnimationFrame(frame); }
 
 // ================= telas =================
-const STG = ['Rua', 'Bar', 'Laje', 'Quadra'], AMB = ['amb_rua', 'amb_bar', 'amb_laje', 'amb_quadra'];
+const STG = ['Rua', 'Bar', 'Laje', 'Quadra', 'Praia', 'Feira', 'Metrô', 'Academia', 'Posto', 'Ferro-velho'], AMB = ['rua', 'bar', 'laje', 'quadra', 'praia', 'feira', 'metro', 'academia', 'posto', 'ferro'].map((n) => 'amb_' + n);
 let stage = -1, nextE = null, volta = 'menu', rec = { v: 0, d: 0, ko: 0 }, vib = true;
 try { Object.assign(rec, JSON.parse(localStorage.getItem('bdb_rec') || '{}')); const c = JSON.parse(localStorage.getItem('bdb_cfg') || '{}'); if (c.stage !== undefined) stage = c.stage; if (c.diff !== undefined) diff = c.diff; if (c.vib !== undefined) vib = c.vib; } catch (e) {}
 const saveCfg = () => { try { localStorage.setItem('bdb_cfg', JSON.stringify({ stage, diff, vib })); } catch (e) {} }, saveRec = () => { try { localStorage.setItem('bdb_rec', JSON.stringify(rec)); } catch (e) {} };
@@ -1370,10 +1372,10 @@ let artK = '';
 function arte() { // fotos 3D dos blocos do início, só quando o visual muda
   const k = JSON.stringify(my.outfit); if (!G3.on || k === artK) return; artK = k; for (const [id, shot, px] of [['mFight', 'acao', 420], ['mVest', 'cara', 300]]) { const o = $(id).querySelector('canvas'); if (o) o.remove(); snapQ.push(() => { const c = G3.cut({ outfit: my.outfit, face: -1 }, shot, px); const v = $(id).querySelector('canvas'); if (v) v.remove(); $(id).insertBefore(c, $(id).firstChild); }); }
 }
-function openMenu() { paused = false; mode = 'menu'; show('menu'); fora(); if (!nextE) novoRival(); $('mName').textContent = my.name; $('mSide').textContent = my.lado === 'canhoto' ? 'Canhoto' : 'Destro'; $('cV').textContent = rec.v; $('cD').textContent = rec.d; $('cK').textContent = rec.ko; $('mFsub').textContent = ['Fácil', 'Normal', 'Difícil'][diff] + ', ' + (stage < 0 ? 'local sorteado' : STG[stage].toLowerCase()); $('mFight').style.backgroundImage = 'url(' + BGS[Math.max(0, stage)].src + ')'; if (G3.on && stage >= 0 && BGS[stage].ok) G3.scene(stage); arte(); }
+function openMenu() { paused = false; mode = 'menu'; show('menu'); fora(); if (!nextE) novoRival(); $('mName').textContent = my.name; $('mSide').textContent = my.lado === 'canhoto' ? 'Canhoto' : 'Destro'; $('cV').textContent = rec.v; $('cD').textContent = rec.d; $('cK').textContent = rec.ko; $('mFsub').textContent = ['Fácil', 'Normal', 'Difícil'][diff] + ', ' + (stage < 0 ? 'local sorteado' : STG[stage].toLowerCase()); $('mFight').style.backgroundImage = 'url(' + (stage > 0 && !BGS[stage].ok ? 'mini_' + stage + '.webp?v=' + APP_VER : BGS[Math.max(0, stage)].arq) + ')'; if (G3.on && stage >= 0 && BGS[stage].ok) G3.scene(stage); arte(); }
 function openPrep() { mode = 'prep'; show('prep'); fora(); if (!nextE) novoRival(); buildPrep(); }
 function buildPrep() {
-  const L = $('pLoc'); L.innerHTML = ''; ['Sortear', ...STG].forEach((n, i) => { const b = el('button', stage === i - 1 ? 'on' : ''); b.appendChild(el('span', '', n)); if (i) b.style.backgroundImage = 'url(' + BGS[i - 1].src + ')'; b.setAttribute('aria-pressed', stage === i - 1); b.onclick = () => { stage = i - 1; saveCfg(); if (G3.on && stage >= 0 && BGS[stage].ok) G3.scene(stage); buildPrep(); }; L.appendChild(b); });
+  const L = $('pLoc'); L.innerHTML = ''; ['Sortear', ...STG].forEach((n, i) => { const b = el('button', stage === i - 1 ? 'on' : ''); b.appendChild(el('span', '', n)); if (i) b.style.backgroundImage = 'url(mini_' + (i - 1) + '.webp?v=' + APP_VER + ')'; b.setAttribute('aria-pressed', stage === i - 1); b.onclick = () => { stage = i - 1; if (stage >= 0) carregaBG(stage).then(() => { if (mode === 'prep' && stage === i - 1 && G3.on && BGS[stage].ok) G3.scene(stage); }); saveCfg(); if (G3.on && stage >= 0 && BGS[stage].ok) G3.scene(stage); buildPrep(); }; L.appendChild(b); });
   document.querySelectorAll('#diff button').forEach((b) => b.classList.toggle('on', +b.dataset.d === diff)); $('pName').textContent = nextE.name; $('pNick').textContent = nextE.nick + ', ' + nextE.lado;
 }
 function startFight() { mode = 'fight'; show(null); $('hudbtns').style.display = 'block'; $('ctrl').classList.add('on'); for (const k in press) delete press[k]; joy.id = null; joy.x = 0; joy.y = 0; joyHome(); if (!nextE) novoRival(); newFight(); SOM.pause(false); SOM.music(null); SOM.amb(AMB[Math.max(0, BGS.indexOf(BGIMG))]); SOM.play('vs', { ui: 1, vol: .8, delay: .25 }); }
@@ -1438,7 +1440,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest && e.targ
     };
   }; setTimeout(pronto, ms + 150);
 })();
-mode = 'boot'; show(null); SOM.pre('som/', APP_VER);
+mode = 'boot'; setTimeout(carregaResto, 2500); show(null); SOM.pre('som/', APP_VER);
 requestAnimationFrame(frame);
 // ---- aviso de nova versão: confere o version.json do servidor de tempos em tempos ----
 (function () {

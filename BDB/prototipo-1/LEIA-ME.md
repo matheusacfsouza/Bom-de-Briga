@@ -73,3 +73,4 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 - Menu: Luta rápida (local, dificuldade e adversário), Lutador, Golpes, Opções e cartel de vitórias, derrotas e nocautes.
 - Golpes: o dano só sai quando o punho, cotovelo, pé ou canela encosta no corpo (ou na guarda) do oponente, medido no esqueleto 3D (`G.folga`).
 - Troca de movimentos sem tranco: ideia da "inertialization" do projeto Motion-Matching, de orangeduck (MIT); o código é próprio.
+- Cenários Praia, Feira, Metrô, Academia, Posto e Ferro-velho: imagens geradas no Canva.
