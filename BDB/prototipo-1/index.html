@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261227-231301"></script>
+<script src="som.js?v=20261227-231754"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261227-231301"></script>
+<script src="lutador3d.js?v=20261227-231754"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261227-231301'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261227-231754'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -227,7 +227,7 @@ const DEF_OUTFIT = { pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', ros
 let my = { name: 'Você', lado: 'destro', outfit: { ...DEF_OUTFIT } };
 try { const s = JSON.parse(localStorage.getItem('bdb_me') || 'null'); if (s && s.outfit) { my = { name: s.name || 'Você', lado: s.lado === 'canhoto' ? 'canhoto' : 'destro', outfit: { ...DEF_OUTFIT, ...s.outfit } }; } } catch (e) {}
 function saveMe() { try { localStorage.setItem('bdb_me', JSON.stringify(my)); } catch (e) {} }
-const RIVALS = ['Décio Braço', 'Décio Sarrafo', 'Décio Cacete', 'Armando Briga', 'Armando Barraco', 'Armando Treta', 'Simão Pesada', 'Valter Volta', 'Valter Briga', 'Tomás Porrada', 'Tomás Nacara', 'Tomás Cuidado', 'Kaká Cetada', 'Nô Caute', 'Jacinto Dores', 'Jacinto Medo', 'Jacinto Cansaço', 'Caio Duro', 'Caio Sozinho', 'Caio Nalona', 'Levi Tapa', 'Jair Embora', 'Jair Apanhando', 'Jair Rezando', 'Ben Feito', 'Ben Marrento', 'Ben Gala', 'Valdemar Apior', 'Eli Minado', 'Thor Cido', 'Thor Mento', 'Thor Tura', 'Thor Cicolo', 'Mauro Caráter', 'Mauro Humor', 'Rui Nacerta', 'Edi Fícil', 'Edi Namite', 'Leo Pardo', 'Omar Telo', 'Omar Reta', 'Omar Rento', 'Omar Ginal', 'Beto Neira', 'Zé Ruela', 'Hélio Cóptero', 'Vito Rioso', 'Caco Devidro', 'Kiko Ragem']; let fila = [];
+const RIVALS = ['Décio Braço', 'Décio Sarrafo', 'Décio Cacete', 'Armando Briga', 'Armando Barraco', 'Armando Treta', 'Simão Pesada', 'Valter Volta', 'Valter Briga', 'Tomás Porrada', 'Tomás Nacara', 'Tomás Cuidado', 'Kaká Cetada', 'Nô Caute', 'Jacinto Dores', 'Jacinto Medo', 'Jacinto Cansaço', 'Caio Duro', 'Caio Sozinho', 'Caio Nalona', 'Levi Tapa', 'Jair Embora', 'Jair Apanhando', 'Jair Rezando', 'Ben Feito', 'Ben Marrento', 'Ben Gala', 'Valdemar Apior', 'Eli Minado', 'Thor Cido', 'Thor Mento', 'Thor Tura', 'Thor Cicolo', 'Mauro Caráter', 'Mauro Humor', 'Rui Nacerta', 'Edi Fícil', 'Edi Namite', 'Leo Pardo', 'Omar Telo', 'Omar Reta', 'Omar Rento', 'Omar Ginal', 'Beto Neira', 'Zé Ruela', 'Hélio Cóptero', 'Vito Rioso', 'Caco Devidro', 'Kiko Ragem', 'Takakara Nomuro', 'Tomamuro Nakara', 'Fujiro Nakombi', 'Kaiu Dikara', 'Kebro Akara', 'Tomô Nakuka', 'Chutaro Akanela', 'Lee Ma Mei']; let fila = [];
 
 // ================= poses =================
 // ângulos em graus. braços/pernas: [a1, a2] (0 = pra baixo, + = pra frente). t = inclinação do tronco, hd = cabeça
