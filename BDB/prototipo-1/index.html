@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261227-225703"></script>
+<script src="som.js?v=20261227-231301"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261227-225703"></script>
+<script src="lutador3d.js?v=20261227-231301"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261227-225703'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261227-231301'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -227,7 +227,7 @@ const DEF_OUTFIT = { pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', ros
 let my = { name: 'Você', lado: 'destro', outfit: { ...DEF_OUTFIT } };
 try { const s = JSON.parse(localStorage.getItem('bdb_me') || 'null'); if (s && s.outfit) { my = { name: s.name || 'Você', lado: s.lado === 'canhoto' ? 'canhoto' : 'destro', outfit: { ...DEF_OUTFIT, ...s.outfit } }; } } catch (e) {}
 function saveMe() { try { localStorage.setItem('bdb_me', JSON.stringify(my)); } catch (e) {} }
-const RIVALS = ['Marreta', 'Tubarão', 'Bigode', 'Trovão', 'Cascudo', 'Dentinho', 'Furacão', 'Tijolo'];
+const RIVALS = ['Décio Braço', 'Décio Sarrafo', 'Décio Cacete', 'Armando Briga', 'Armando Barraco', 'Armando Treta', 'Simão Pesada', 'Valter Volta', 'Valter Briga', 'Tomás Porrada', 'Tomás Nacara', 'Tomás Cuidado', 'Kaká Cetada', 'Nô Caute', 'Jacinto Dores', 'Jacinto Medo', 'Jacinto Cansaço', 'Caio Duro', 'Caio Sozinho', 'Caio Nalona', 'Levi Tapa', 'Jair Embora', 'Jair Apanhando', 'Jair Rezando', 'Ben Feito', 'Ben Marrento', 'Ben Gala', 'Valdemar Apior', 'Eli Minado', 'Thor Cido', 'Thor Mento', 'Thor Tura', 'Thor Cicolo', 'Mauro Caráter', 'Mauro Humor', 'Rui Nacerta', 'Edi Fícil', 'Edi Namite', 'Leo Pardo', 'Omar Telo', 'Omar Reta', 'Omar Rento', 'Omar Ginal', 'Beto Neira', 'Zé Ruela', 'Hélio Cóptero', 'Vito Rioso', 'Caco Devidro', 'Kiko Ragem']; let fila = [];
 
 // ================= poses =================
 // ângulos em graus. braços/pernas: [a1, a2] (0 = pra baixo, + = pra frente). t = inclinação do tronco, hd = cabeça
@@ -1139,7 +1139,7 @@ function rrect(x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); ctx.beginPath(); 
 function drawGetupUI() {
   const g = GU; if (!g || g.wait > 0) return; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const bw = Math.min(W * .5, 380), x = W / 2 - bw / 2, y = H * .5; ctx.fillStyle = 'rgba(12,14,17,.9)'; ctx.fillRect(x - 16, y - 44, bw + 32, 92); ctx.fillStyle = AC1; ctx.fillRect(x - 16, y - 44, 4, 92);
-  ctx.textAlign = 'left'; ctx.font = '22px ' + FB; ctx.fillStyle = '#fff'; ctx.fillText(g.f.ai ? g.f.name.toUpperCase() + ' TENTA LEVANTAR' : 'TOQUE NA FAIXA VERDE', x, y - 17); ctx.textAlign = 'right'; ctx.font = '30px ' + FB; ctx.fillStyle = g.count < 4 ? '#ff5a50' : AC1; ctx.fillText(Math.max(1, Math.ceil(g.count)), x + bw, y - 14);
+  ctx.textAlign = 'left'; ctx.font = '22px ' + FB; ctx.fillStyle = '#fff'; ctx.fillText(g.f.ai ? g.f.name.toUpperCase() + ' TENTA LEVANTAR' : 'TOQUE NA FAIXA VERDE', x, y - 17, bw - 44); ctx.textAlign = 'right'; ctx.font = '30px ' + FB; ctx.fillStyle = g.count < 4 ? '#ff5a50' : AC1; ctx.fillText(Math.max(1, Math.ceil(g.count)), x + bw, y - 14);
   ctx.fillStyle = g.flash > 0 ? '#8f1014' : '#2a3038'; ctx.fillRect(x, y - 4, bw, 20); ctx.fillStyle = '#2fd46a'; ctx.fillRect(x + bw * (g.c - g.w / 2), y - 4, bw * g.w, 20); ctx.fillStyle = '#fff'; ctx.fillRect(x + bw * g.pos - 2.5, y - 10, 5, 32);
   for (let i = 0; i < 3; i++) { ctx.fillStyle = i < g.tries ? '#fff' : '#ffffff33'; ctx.fillRect(x + i * 30, y + 32, 24, 5); }
 }
@@ -1338,7 +1338,7 @@ let stage = -1, nextE = null, volta = 'menu', rec = { v: 0, d: 0, ko: 0 }, vib =
 try { Object.assign(rec, JSON.parse(localStorage.getItem('bdb_rec') || '{}')); const c = JSON.parse(localStorage.getItem('bdb_cfg') || '{}'); if (c.stage !== undefined) stage = c.stage; if (c.diff !== undefined) diff = c.diff; if (c.vib !== undefined) vib = c.vib; } catch (e) {}
 const saveCfg = () => { try { localStorage.setItem('bdb_cfg', JSON.stringify({ stage, diff, vib })); } catch (e) {} }, saveRec = () => { try { localStorage.setItem('bdb_rec', JSON.stringify(rec)); } catch (e) {} };
 const buzz = (ms) => { if (vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
-function novoRival() { const n = pick(RIVALS.filter((r) => !nextE || r !== nextE.name)); nextE = { name: n, nick: pick(NICKS), outfit: randOutfit(), lado: Math.random() < .1 ? 'canhoto' : 'destro' }; demoE.outfit = nextE.outfit; demoE.lead = nextE.lado === 'canhoto' ? 'R' : 'L'; }
+function novoRival() { if (!fila.length) { fila = RIVALS.filter((r) => !nextE || r !== nextE.name); for (let i = fila.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [fila[i], fila[j]] = [fila[j], fila[i]]; } } const n = fila.pop(); nextE = { name: n, nick: pick(NICKS), outfit: randOutfit(), lado: Math.random() < .1 ? 'canhoto' : 'destro' }; demoE.outfit = nextE.outfit; demoE.lead = nextE.lado === 'canhoto' ? 'R' : 'L'; }
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function show(id) { $('over').classList.toggle('res', id === 'over' && mode === 'result'); for (const s of ['menu', 'prep', 'vest', 'golpes', 'opc', 'over']) $(s).classList.toggle('on', s === id); }
 const fora = () => { $('hudbtns').style.display = 'none'; $('ctrl').classList.remove('on'); $('bUp').style.display = 'none'; SOM.music('mus_menu'); SOM.amb(null); SOM.pause(false); };
