@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-001214"></script>
+<script src="som.js?v=20261228-013204"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-001214"></script>
+<script src="lutador3d.js?v=20261228-013204"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-001214'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-013204'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -208,19 +208,19 @@ const OPT = {
   corCabeca: PALETA,
   cima: [['sem', 'Sem camisa'], ['regata', 'Regata'], ['regatah', 'Regata listrada horizontal'], ['regatav', 'Regata listrada vertical'], ['cavada', 'Regata cavada'], ['basquete', 'Basquete'], ['camiseta', 'Camiseta'], ['listrah', 'Listrada horizontal'], ['listrav', 'Listrada vertical'], ['oversized', 'Oversized'], ['time', 'Camisa de time'], ['polo', 'Polo'], ['havaiana', 'Florida'], ['longa', 'Manga longa'], ['rash', 'Rash guard'], ['xadrez', 'Xadrez aberta'], ['moletom', 'Moletom'], ['agasalho', 'Agasalho'], ['couro', 'Jaqueta de couro'], ['college', 'College']],
   corCima: PALETA, corCima2: PALETA, corMaos: PALETA,
-  baixo: [['shortluta', 'Short de luta'], ['muaythai', 'Muay thai'], ['valetudo', 'Vale-tudo'], ['bermuda', 'Bermuda'], ['basquete', 'Basquete'], ['jeanscurto', 'Bermuda jeans'], ['jeans', 'Calça jeans'], ['rasgada', 'Jeans rasgado'], ['cargo', 'Cargo'], ['moletom', 'Moletom']],
+  baixo: [['shortluta', 'Short de luta'], ['muaythai', 'Muay thai'], ['valetudo', 'Vale-tudo'], ['tactel', 'Bermuda de tactel'], ['bermuda', 'Bermuda'], ['basquete', 'Basquete'], ['jeanscurto', 'Bermuda jeans'], ['jeans', 'Calça jeans'], ['rasgada', 'Jeans rasgado'], ['cargo', 'Cargo'], ['moletom', 'Moletom']],
   corBaixo: PALETA,
   pes: [['descalco', 'Descalço'], ['chinelo', 'Chinelo'], ['slide', 'Slide'], ['tenis', 'Corrida'], ['skate', 'Skate'], ['canoalto', 'Cano alto'], ['chuteira', 'Chuteira'], ['bota', 'Bota'], ['luta', 'Bota de luta']],
   corPes: PALETA,
-  pescoco: [['nada', 'Nada'], ['corrente', 'Corrente']],
-  corPescoco: ['#ffcf3a', '#cfd6de', '#c98a5a'],
+  pescoco: [['nada', 'Nada'], ['corrente', 'Corrente grossa'], ['crucifixo', 'Corrente com crucifixo'], ['placa', 'Placa militar'], ['contas', 'Colar de contas']],
+  corPescoco: ['#ffcf3a', '#cfd6de', '#c98a5a'], corContas: PALETA,
   tattoo: [['nada', 'Nada'], ['braco', 'Leão no braço'], ['oriental', 'Oriental no braço'], ['bracos', 'Dois braços'], ['peito', 'Águia no peito'], ['costas', 'Asas nas costas'], ['perna', 'Oriental na perna'], ['tudo', 'Corpo fechado'], ['maori', 'Maori'], ['oldschool', 'Old school'], ['blackwork', 'Blackwork'], ['cyber', 'Cybersigilism'], ['aquarela', 'Aquarela'], ['vermelha', 'Tinta vermelha']],
   maos: [['nada', 'Nada'], ['faixa', 'Faixa'], ['luva', 'Luva de MMA'], ['cortada', 'Luva cortada'], ['munhequeira', 'Munhequeira'], ['relogio', 'Relógio digital'], ['ouro', 'Relógio de ouro'], ['ouro2', 'Pulseira de ouro'], ['micanga', 'Miçangas']]
 };
 const ROWS = [
   ['pele', 'Pele', 'color'], ['cabelo', 'Cabelo', 'opt'], ['corCabelo', 'Cor do cabelo', 'color'], ['rosto', 'Rosto', 'opt'],
   ['cabeca', 'Na cabeça', 'opt'], ['corCabeca', 'Cor', 'color'], ['cima', 'Parte de cima', 'opt'], ['corCima', 'Cor', 'color'], ['corCima2', 'Cor secundária', 'color'], ['corMaos', 'Cor', 'color'],
-  ['baixo', 'Parte de baixo', 'opt'], ['corBaixo', 'Cor', 'color'], ['pes', 'Pés', 'opt'], ['corPes', 'Cor', 'color'], ['maos', 'Mãos', 'opt'], ['tattoo', 'Tatuagem', 'opt'], ['pescoco', 'Pescoço', 'opt'], ['corPescoco', 'Cor', 'color']
+  ['baixo', 'Parte de baixo', 'opt'], ['corBaixo', 'Cor', 'color'], ['pes', 'Pés', 'opt'], ['corPes', 'Cor', 'color'], ['maos', 'Mãos', 'opt'], ['tattoo', 'Tatuagem', 'opt'], ['pescoco', 'Pescoço', 'opt'], ['corPescoco', 'Cor', 'color'], ['corContas', 'Cor', 'color']
 ];
 function randOutfit() {
   const o = {};
@@ -228,7 +228,7 @@ function randOutfit() {
   while (o.corCima2 === o.corCima) o.corCima2 = pick(PALETA);
   return o;
 }
-const DEF_OUTFIT = { pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', rosto: 'cavanhaque', cabeca: 'bone', corCabeca: '#d3202a', cima: 'regata', corCima: '#f4f1ea', corCima2: '#d3202a', baixo: 'bermuda', corBaixo: '#15275a', pes: 'chinelo', corPes: '#1f5fe0', maos: 'faixa', corMaos: '#f4f1ea', pescoco: 'corrente', corPescoco: '#ffcf3a', tattoo: 'braco' };
+const DEF_OUTFIT = { pele: '#c68a5a', cabelo: 'curto', corCabelo: '#1b1512', rosto: 'cavanhaque', cabeca: 'bone', corCabeca: '#d3202a', cima: 'regata', corCima: '#f4f1ea', corCima2: '#d3202a', baixo: 'bermuda', corBaixo: '#15275a', pes: 'chinelo', corPes: '#1f5fe0', maos: 'faixa', corMaos: '#f4f1ea', pescoco: 'corrente', corPescoco: '#ffcf3a', corContas: '#17171a', tattoo: 'braco' };
 let my = { name: 'Você', lado: 'destro', outfit: { ...DEF_OUTFIT } };
 try { const s = JSON.parse(localStorage.getItem('bdb_me') || 'null'); if (s && s.outfit) { my = { name: s.name || 'Você', lado: s.lado === 'canhoto' ? 'canhoto' : 'destro', outfit: { ...DEF_OUTFIT, ...s.outfit } }; const o = my.outfit; if (!s.outfit.corMaos && o.maos !== 'faixa') o.corMaos = '#17171a'; for (const k of ['corCabeca', 'corCima', 'corCima2', 'corBaixo', 'corPes', 'corMaos']) o[k] = corNova(o[k]); if (!s.outfit.corCima2 && o.corCima2 === o.corCima) o.corCima2 = '#f4f1ea'; } } catch (e) {}
 function saveMe() { try { localStorage.setItem('bdb_me', JSON.stringify(my)); } catch (e) {} }
@@ -416,15 +416,18 @@ function hurtPart(def, part, dmg) {
   if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .62, 'PERNAS BAMBAS!', '#ff8a6a', 1.4, 28); }
   def.stam = Math.min(def.stam, stamMax(def));
 }
-function resolveHit(att, def, h, special) {
+// o punho, cotovelo ou pé encostou? null = ainda não
+function encosta(f, o, h, kind) {
+  const d = Math.abs(f.x - o.x); if (d > (f.atk.reach || 265) + 60) return null;
+  const g = G3.on && G3.folga ? G3.folga(f, o, h.part, kind, h.side || 'L', h.name) : null; if (!g) return d <= (f.atk.reach || 265) ? {} : null;
+  return g.f <= (f.atk.special ? 10 : f.atk.lunge ? 9 : 5) ? g.p : null;
+}
+function resolveHit(att, def, h, special, cp) {
   if (special && att.atk && att.atk.hits) h = { ...h };
-  const d = Math.abs(att.x - def.x);
-  const reach = special ? SPECIAL.reach : att.atk.reach;
-  if (d > reach) return;
   if (def.st === 'ko' || def.st === 'down' || def.st === 'getup') return;
   if (def.st === 'dodge' && def.t < .24) { pop(popAt(def), H * .34, 'ESQUIVOU!', '#7fd4ff', .8, 30); def.stats.dodges++; return; }
   const dir = Math.sign(def.x - att.x) || -def.face;
-  const sx = (att.x + def.x) / 2 + att.face * 20, sy = h.part.startsWith('perna') ? -70 : h.part === 'tronco' ? -185 : -262;
+  const sx = cp && cp.y ? cp.x : (att.x + def.x) / 2 + att.face * 20, sy = cp && cp.y ? -cp.y : h.part.startsWith('perna') ? -70 : h.part === 'tronco' ? -185 : -262;
   // de frente um pro outro: golpe com o lado esquerdo pega o lado direito do oponente (e vice-versa)
   const opp = h.side ? (h.side === 'L' ? 'D' : 'E') : (Math.random() < .5 ? 'E' : 'D');
   const guardArm = 'braco' + opp;
@@ -535,19 +538,23 @@ function updFighter(f, dt) {
       if (a.special) {
         if (f.t < .28) { tgt = POSE.dash; rate = 30; if (Math.abs(f.x - o.x) > 170) f.x += f.face * 640 * dt; }
         else { const i = a.hits.findIndex((h) => f.t < h.t + .08); const h = a.hits[i < 0 ? a.hits.length - 1 : i]; tgt = f.t > h.t - .07 ? POSE[h.p] : POSE[h.p.replace('A', 'W')]; rate = 40; }
-        while (f.hitDone < a.hits.length && f.t >= a.hits[f.hitDone].t) { resolveHit(f, o, a.hits[f.hitDone], true); f.hitDone++; if (f.st !== 'attack') break; }
+        while (f.hitDone < a.hits.length && f.t >= a.hits[f.hitDone].t) { const h = a.hits[f.hitDone], c = encosta(f, o, h, h.p === 'kickA' ? 'k' : 'p'); if (!c && f.t < h.t + .09) break; f.hitDone++; if (c) resolveHit(f, o, h, true, c); if (f.st !== 'attack') break; }
         if (f.st === 'attack' && f.t >= a.dur) setSt(f, 'idle');
         break;
       }
       if (!a.wh && f.t > a.st - .06) { a.wh = 1; snd(a.kind === 'k' ? 'ventoC' : a.strong ? 'ventoF' : 'vento', f.x, { vol: a.strong ? .8 : .5 }); if (a.strong || Math.random() < .5) snd('sopro', f.x, { vol: a.strong ? .7 : .4, rate: f.voz }); if (a.strong) snd('pano', f.x, { vol: .4 }); }
-      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 138 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 200 : 180); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.strong ? 330 : 420) * dt); }
+      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 124 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 200 : 180); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.name === 'COTOVELADA' ? 520 : a.name === 'UPPERCUT' ? 420 : a.strong ? 330 : 420) * dt); }
       if (a.lunge && f.t > a.st * .45 && f.t < a.st + a.ac && Math.abs(o.x - f.x) > MIND + 20) f.x += f.face * a.lunge * dt;
       // peso: puxa pra trás além da conta, explode, passa do ponto e só depois volta pra guarda
       const pw = a.strong ? .3 : .12;
+      if (f.t >= a.st && !f.hitDone) {
+        if (!a.foi) { a.foi = 1; f.x += f.face * 3; f.glow = 0; if (o.st === 'dodge' && o.t < .24 && Math.abs(f.x - o.x) <= a.reach) { f.hitDone = 1; resolveHit(f, o, a, false); } }
+        if (!f.hitDone) { const c = encosta(f, o, a, a.kind); if (c) { f.hitDone = 1; resolveHit(f, o, a, false, c); } else if (f.t > a.st + a.ac + (a.name === 'RASTEIRA' ? .2 : a.lunge ? .1 : .06)) f.hitDone = 1; }
+        if (f.st !== 'attack') break;
+      }
       if (f.t < a.st) { const k = f.t / a.st; tgt = mixPose(POSE[a.a], POSE[a.w], 1 + pw * Math.sin(Math.min(1, k * 1.15) * Math.PI)); rate = a.strong ? 20 : 32; if (k > .82) { tgt = mixPose(POSE[a.w], POSE[a.a], .35); rate = 40; } }
       else if (f.t < a.st + a.ac) {
         tgt = mixPose(POSE[a.w], POSE[a.a], 1 + pw * .45); rate = 62;
-        if (!f.hitDone) { f.hitDone = 1; f.x += f.face * 3; f.glow = 0; resolveHit(f, o, a, false); }
       } else {
         if (f.st !== 'attack') break;
         if (f.queued) { const q = f.queued; f.queued = null; if (doAct(f, q)) break; }
@@ -578,7 +585,7 @@ function walkPose(f, run) {
 }
 function separate() {
   const d = E.x - P.x;
-  let mn = MIND; for (const f of [P, E]) if (f.st === 'attack' && f.atk && (f.atk.name === 'UPPERCUT' || f.atk.name === 'COTOVELADA')) { const a = f.atk, k = f.t < a.st ? f.t / a.st : f.t < a.st + a.ac ? 1 : Math.max(0, 1 - (f.t - a.st - a.ac) / a.rc); mn = Math.min(mn, MIND - 38 * k); }
+  let mn = MIND; for (const f of [P, E]) if (f.st === 'attack' && f.atk && (f.atk.name === 'UPPERCUT' || f.atk.name === 'COTOVELADA')) { const a = f.atk, k = f.t < a.st ? f.t / a.st : f.t < a.st + a.ac ? 1 : Math.max(0, 1 - (f.t - a.st - a.ac) / a.rc); mn = Math.min(mn, MIND - (a.name === 'COTOVELADA' ? 50 : 38) * k); }
   if (d < mn) { const push = (mn - d) / 2; P.x -= push; E.x += push; if (P.x < ARENA.l) { E.x += ARENA.l - P.x; P.x = ARENA.l; } if (E.x > ARENA.r) { P.x -= E.x - ARENA.r; E.x = ARENA.r; } }
 }
 
@@ -625,7 +632,7 @@ function atkAI(f) {
     if (!seq.length) return;
     br.chain = seq.slice(1); request(f, { a: 'atk', ...seq[0] });
   } else if (r < .75) request(f, { a: 'atk', kind: 'k', side: side('k'), strong: false });
-  else { const k = Math.random() < .5 ? 'p' : 'k'; request(f, { a: 'atk', kind: k, side: side(k), strong: true, dir: Math.random() < .6 ? pick(['F', 'B', 'U', 'D']) : 0 }); }
+  else { const k = Math.random() < .5 ? 'p' : 'k'; request(f, { a: 'atk', kind: k, side: side(k), strong: true, dir: Math.random() < .6 ? pick(k === 'p' && Math.abs(f.x - foe(f).x) > 215 ? ['F', 'D'] : ['F', 'B', 'U', 'D']) : 0 }); }
 }
 
 // ================= controles =================
@@ -1395,7 +1402,7 @@ function buildVest() {
   const cores = (key, title) => { cols.appendChild(el('span', 'vnote', title + (nomeCor(my.outfit[key]) ? ' (' + nomeCor(my.outfit[key]).toLowerCase() + ')' : ''))); const row = el('div', 'chips'); for (const c of OPT[key]) { const b = el('button', 'sw' + (my.outfit[key] === c ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', title + ' ' + (nomeCor(c) || c)); b.onclick = () => { my.outfit[key] = c; saveMe(); buildVest(); }; row.appendChild(b); } cols.appendChild(row); setTimeout(() => cols.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); };
   if (cat.special) { const pb = card(vPicked === 'pele', 'Cor da pele', { ...my.outfit }, 'busto'); pb.onclick = () => { vPicked = vPicked === 'pele' ? null : 'pele'; buildVest(); }; grid.appendChild(pb); for (const [v, t] of [['destro', 'Destro'], ['canhoto', 'Canhoto']]) { const b = card(my.lado === v, t, { ...my.outfit }, v === 'destro' ? 'maos' : 'maosE'); b.onclick = () => { my.lado = v; saveMe(); buildVest(); }; grid.appendChild(b); } const n = el('span', 'vnote', 'Os golpes do lado forte dão 10% a mais de dano.'); n.style.marginTop = '9px'; box.appendChild(n); if (vPicked === 'pele') cores('pele', 'Cor da pele'); return; }
   for (const [v, t] of OPT[cat.opt]) { const to = { ...my.outfit, [cat.opt]: v }; if (cat.opt === 'cabelo') to.cabeca = 'nada'; if (cat.opt === 'tattoo') to.cima = 'sem'; if (cat.opt === 'maos') to.cima = 'regata'; if (cat.opt === 'tattoo' && v === 'perna') to.baixo = 'shortluta'; const b = card(my.outfit[cat.opt] === v, t, to, cat.opt === 'cabeca' ? 'cabelo' : cat.opt === 'tattoo' && (v === 'costas' || v === 'perna') ? v : cat.opt === 'tattoo' && ['maori', 'oldschool', 'blackwork', 'aquarela', 'vermelha'].includes(v) ? 'tatb' : cat.opt === 'maos' && ['munhequeira', 'relogio', 'ouro', 'ouro2', 'micanga'].includes(v) ? 'pulso' : cat.opt); b.onclick = () => { my.outfit[cat.opt] = v; vPicked = v; saveMe(); buildVest(); }; grid.appendChild(b); }
-  if (cat.color && vPicked && vPicked === my.outfit[cat.opt] && !(cat.noColor || []).includes(vPicked)) if (cat.opt === 'cima' && LISTRA.includes(vPicked)) { cores('corCima', 'Cor principal'); cores('corCima2', 'Cor secundária'); } else cores(cat.color, cat.colorName + ': ' + OPT[cat.opt].find((x) => x[0] === vPicked)[1].toLowerCase());
+  if (cat.color && vPicked && vPicked === my.outfit[cat.opt] && !(cat.noColor || []).includes(vPicked)) if (cat.opt === 'cima' && LISTRA.includes(vPicked)) { cores('corCima', 'Cor principal'); cores('corCima2', 'Cor secundária'); } else cores(cat.opt === 'pescoco' && vPicked === 'contas' ? 'corContas' : cat.color, cat.colorName + ': ' + OPT[cat.opt].find((x) => x[0] === vPicked)[1].toLowerCase());
 }
 $('vname').addEventListener('input', (e) => { my.name = e.target.value.trim() || 'Você'; saveMe(); });
 function openVest() { mode = 'vest'; show('vest'); vPicked = null; vYaw = 0; fora(); buildVest(); }

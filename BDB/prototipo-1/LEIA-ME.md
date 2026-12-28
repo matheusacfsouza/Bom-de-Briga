@@ -71,3 +71,5 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 - Os lutadores usam molas em cada junta e pés plantados no chão. A queda pode ser de costas ou de frente, e cada uma tem o seu jeito de levantar (1,5 segundo, sem levar dano).
 - 9 em cada 10 adversários são destros.
 - Menu: Luta rápida (local, dificuldade e adversário), Lutador, Golpes, Opções e cartel de vitórias, derrotas e nocautes.
+- Golpes: o dano só sai quando o punho, cotovelo, pé ou canela encosta no corpo (ou na guarda) do oponente, medido no esqueleto 3D (`G.folga`).
+- Troca de movimentos sem tranco: ideia da "inertialization" do projeto Motion-Matching, de orangeduck (MIT); o código é próprio.
