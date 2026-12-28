@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-024833"></script>
+<script src="som.js?v=20261228-031222"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-024833"></script>
+<script src="lutador3d.js?v=20261228-031222"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-024833'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-031222'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -329,14 +329,14 @@ const BASE = {
 };
 // golpe forte + direção do joystick: F frente, B costas, U cima, D baixo
 Object.assign(BASE, {
-  pF: { name: 'SUPERMAN', st: .28, ac: .1, rc: .35, reach: 240, dmg: [20, 24], part: 'cabeca', cost: 24, hs: .7, kb: 340, gain: 10, lunge: 520 },
-  pB: { name: 'COTOVELADA', st: .14, ac: .07, rc: .22, reach: 205, dmg: [16, 19], part: 'cabeca', cost: 16, hs: .55, kb: 180, gain: 8 },
-  pU: { name: 'UPPERCUT', st: .2, ac: .09, rc: .32, reach: 200, dmg: [22, 26], part: 'cabeca', cost: 22, hs: .8, kb: 260, gain: 9 },
-  pD: { name: 'SOCO NO CORPO', st: .18, ac: .08, rc: .28, reach: 215, dmg: [16, 20], part: 'tronco', cost: 18, hs: .6, kb: 200, gain: 8, drain: 18 },
+  pF: { name: 'SUPERMAN', st: .34, ac: .1, rc: .38, reach: 240, dmg: [20, 24], part: 'cabeca', cost: 24, hs: .7, kb: 340, gain: 10, lunge: 520 },
+  pB: { name: 'COTOVELADA', st: .2, ac: .08, rc: .28, reach: 205, dmg: [16, 19], part: 'cabeca', cost: 16, hs: .55, kb: 180, gain: 8 },
+  pU: { name: 'UPPERCUT', st: .24, ac: .09, rc: .34, reach: 200, dmg: [22, 26], part: 'cabeca', cost: 22, hs: .8, kb: 260, gain: 9 },
+  pD: { name: 'SOCO NO CORPO', st: .22, ac: .08, rc: .3, reach: 215, dmg: [16, 20], part: 'tronco', cost: 18, hs: .6, kb: 200, gain: 8, drain: 18 },
   kF: { name: 'VOADORA', st: .3, ac: .1, rc: .4, reach: 270, dmg: [22, 26], part: 'tronco', cost: 28, hs: .8, kb: 420, gain: 11, lunge: 560 },
   kB: { name: 'CHUTE GIRATÓRIO', st: .3, ac: .09, rc: .36, reach: 265, dmg: [24, 28], part: 'tronco', cost: 26, hs: .8, kb: 460, gain: 11, spin: 1 },
-  kU: { name: 'CHUTE ALTO', st: .3, ac: .09, rc: .36, reach: 255, dmg: [26, 30], part: 'cabeca', cost: 26, hs: .85, kb: 380, gain: 11 },
-  kD: { name: 'RASTEIRA', st: .2, ac: .1, rc: .4, reach: 250, dmg: [12, 14], part: 'pernas', cost: 20, hs: .6, kb: 120, gain: 8 }
+  kU: { name: 'CHUTE ALTO', st: .32, ac: .09, rc: .42, reach: 255, dmg: [26, 30], part: 'cabeca', cost: 26, hs: .85, kb: 380, gain: 11 },
+  kD: { name: 'RASTEIRA', st: .28, ac: .1, rc: .44, reach: 250, dmg: [12, 14], part: 'pernas', cost: 20, hs: .6, kb: 120, gain: 8 }
 });
 const DPOSE = { pF: 'sup', pB: 'elb', pU: 'up', pD: 'body', kF: 'voa', kB: 'gir', kU: 'alt', kD: 'ras' };
 const PPOSE = { p0: [['jabW', 'jabA'], ['crossW', 'crossA']], p1: [['fHookW', 'fHookA'], ['heavyW', 'heavyA']], k0: [['lkW', 'lkA'], ['blkW', 'blkA']], k1: [['kickW', 'kickA'], ['rkW', 'rkA']] };
@@ -424,6 +424,11 @@ function encosta(f, o, h, kind) {
   f.atk.perto = !f.atk.perto || g.f < f.atk.perto.f ? g : f.atk.perto; return g.f <= (f.atk.special ? 12 : 9) ? g.p : null;
 }
 function resolveHit(att, def, h, special, cp) {
+  const chute = special ? h.p === 'kickA' : h.kind === 'k', antes = def.st; golpeia(att, def, h, special, cp);
+  if (def.parts.pernaE > 0 || def.parts.pernaD > 0) def.chutes = 0;
+  else if (chute && (def.st === 'hit' || def.st === 'blockstun' || def.st === 'stun') && antes !== 'dodge') { def.chutes = (def.chutes || 0) + 1; if (def.chutes >= 3) { def.chutes = 0; knock(def, att, true); } }
+}
+function golpeia(att, def, h, special, cp) {
   if (special && att.atk && att.atk.hits) h = { ...h };
   if (def.st === 'ko' || def.st === 'down' || def.st === 'getup') return;
   if (def.st === 'dodge' && def.t < .24) { pop(popAt(def), H * .34, 'ESQUIVOU!', '#7fd4ff', .8, 30); def.stats.dodges++; return; }
@@ -554,7 +559,7 @@ function updFighter(f, dt) {
         break;
       }
       if (!a.wh && f.t > a.st - .06) { a.wh = 1; snd(a.kind === 'k' ? 'ventoC' : a.strong ? 'ventoF' : 'vento', f.x, { vol: a.strong ? .8 : .5 }); if (a.strong || Math.random() < .5) snd('sopro', f.x, { vol: a.strong ? .7 : .4, rate: f.voz }); if (a.strong) snd('pano', f.x, { vol: .4 }); }
-      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 124 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 196 : 172); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.name === 'COTOVELADA' ? 680 : a.name === 'UPPERCUT' ? 560 : a.strong ? 480 : 560) * dt); }
+      { const gap = Math.abs(o.x - f.x) - (a.name === 'COTOVELADA' ? 142 : a.name === 'UPPERCUT' ? 136 : a.kind === 'k' ? 196 : 172); if (gap > 2 && gap < 105 && !a.lunge && f.t > a.st * .25 && f.t < a.st + a.ac) f.x += f.face * Math.min(gap, (a.name === 'COTOVELADA' ? 680 : a.name === 'UPPERCUT' ? 560 : a.strong ? 480 : 560) * dt); }
       if (a.lunge && f.t > a.st * .45 && f.t < a.st + a.ac && Math.abs(o.x - f.x) > MIND + 20) f.x += f.face * a.lunge * dt;
       // peso: puxa pra trás além da conta, explode, passa do ponto e só depois volta pra guarda
       const pw = a.strong ? .3 : .12;
@@ -596,7 +601,7 @@ function walkPose(f, run) {
 }
 function separate() {
   const d = E.x - P.x;
-  let mn = MIND; for (const f of [P, E]) if (f.st === 'attack' && f.atk && (f.atk.name === 'UPPERCUT' || f.atk.name === 'COTOVELADA')) { const a = f.atk, k = f.t < a.st ? f.t / a.st : f.t < a.st + a.ac ? 1 : Math.max(0, 1 - (f.t - a.st - a.ac) / a.rc); mn = Math.min(mn, MIND - (a.name === 'COTOVELADA' ? 50 : 38) * k); }
+  let mn = MIND; for (const f of [P, E]) if (f.st === 'attack' && f.atk && (f.atk.name === 'UPPERCUT' || f.atk.name === 'COTOVELADA')) { const a = f.atk, k = f.t < a.st ? f.t / a.st : f.t < a.st + a.ac ? 1 : Math.max(0, 1 - (f.t - a.st - a.ac) / a.rc); mn = Math.min(mn, MIND - (a.name === 'COTOVELADA' ? 32 : 38) * k); }
   if (d < mn) { const push = (mn - d) / 2; P.x -= push; E.x += push; if (P.x < ARENA.l) { E.x += ARENA.l - P.x; P.x = ARENA.l; } if (E.x > ARENA.r) { P.x -= E.x - ARENA.r; E.x = ARENA.r; } }
 }
 

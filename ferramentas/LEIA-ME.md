@@ -12,3 +12,4 @@ Scripts que montam os arquivos da pasta `corpo`, os movimentos e os sons. O jogo
 
 - `tatu2.py`: monta `tatu2.webp` (maori, blackwork, tinta vermelha, old school, aquarela e cybersigilism) a partir das artes geradas no Canva.
 - `ambientes.py`: gera os sons de fundo dos cenários (sem chuva).
+- `fonte/`: partes que geram `index.html` e `lutador3d.js` (rodar `monta5.py`; os caminhos apontam para a pasta de trabalho).
