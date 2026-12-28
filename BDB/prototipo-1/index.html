@@ -98,7 +98,7 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 #bPE,#bPD,#bKE,#bKD{width:76px;height:76px}#bPE,#bPD{--rc:#f0413c;bottom:101px}#bKE,#bKD{--rc:#ff9a2e;bottom:15px}
 #bPE,#bKE{right:calc(100px + env(safe-area-inset-right))}#bPD,#bKD{right:calc(14px + env(safe-area-inset-right))}
 #bSp{--p:0%;width:72px;height:72px;right:calc(188px + env(safe-area-inset-right));bottom:56px;background:radial-gradient(circle,#0c0e11d9 61%,transparent 62%),conic-gradient(var(--ac) var(--p),#ffffff38 0);box-shadow:none}#bSp.ready{color:var(--ink);background:var(--ac);animation:breathe .9s ease-in-out infinite}
-#bTa{--rc:#ffffff80;width:60px;height:60px;left:calc(16px + env(safe-area-inset-left));bottom:calc(46vh + 10px)}#bTa .ic{width:25px;height:25px}#bTa .lb{font-size:12px}
+#bTa{width:122px;height:40px;left:calc(14px + env(safe-area-inset-left));bottom:calc(46vh + 14px);border-radius:0;flex-direction:row;gap:8px;background:#d9202a;box-shadow:inset 0 -4px 0 #8f1014}#bTa .ic{width:19px;height:19px}#bTa .lb{font-size:18px;margin:0;text-transform:uppercase;letter-spacing:.2px}#bTa:active{background:#ff4a45;transform:scale(.97)}#bTa.locked{background:#3a1518;box-shadow:inset 0 -4px 0 #24090b;color:#ffffff66}
 .cb.charge{background:var(--ac);color:var(--ink);box-shadow:0 0 0 5px #ffc21a66}
 .cb.locked{--rc:#ffffff33;color:#ffffff59}.cb .xx{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:46px;font-style:normal;color:#ff3b30;pointer-events:none}.cb.locked .xx{display:flex}
 #bUp{display:none;left:calc(50% - 110px);bottom:16%;width:220px;height:60px;border-radius:0;background:#2fd46a;color:#06210f;font:400 28px/60px Anton,Impact,sans-serif;box-shadow:none;animation:breathe .7s ease-in-out infinite}#bUp:active{background:#8dffb4;transform:none}
@@ -106,7 +106,7 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 #hudbtns{position:fixed;left:50%;top:52px;transform:translateX(-50%);display:none}#pause{width:44px;height:38px;display:grid;place-items:center;opacity:.85}#pause svg{width:17px;height:17px;filter:drop-shadow(0 1px 3px #000)}
 #upd{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:70;background:linear-gradient(90deg,#86cdf7,#6fe3f0);color:#06202c;font-weight:700;font-size:17px;padding:10px 22px;border-radius:30px;box-shadow:0 6px 20px #0009;display:none;text-align:center;max-width:90vw}#upd.on{display:block;animation:updIn .4s ease-out}#upd small{display:block;font-size:14px}@keyframes updIn{from{transform:translate(-50%,-30px);opacity:0}}
 @media (max-height:350px){.scr{padding-top:6px;padding-bottom:8px;gap:6px}.top{height:36px}h2{font-size:27px}.col{gap:6px}.sec h3{margin-bottom:3px;font-size:14px}.loc button{height:44px}.seg button{min-height:40px}.adv{padding:3px 4px 3px 12px}.adv b{font-size:21px}.adv .btn{min-height:42px}.btn.go{min-height:46px;font-size:22px}
-#bTa{left:calc(72px + env(safe-area-inset-left));width:54px;height:54px;bottom:calc(46vh + 4px)}.vtabs button{min-height:38px}.opt{min-height:44px}.tile{padding:9px 11px}.tile .ic{display:none}.tile b{font-size:20px}#mGol span,#mOpc span{font-size:14px}.cart dl{gap:11px}.cart dd{font-size:23px}.cart dt{font-size:13px}
+#bTa{width:108px;height:34px;bottom:calc(46vh + 3px)}#bTa .lb{font-size:16px}.vtabs button{min-height:38px}.opt{min-height:44px}.tile{padding:9px 11px}.tile .ic{display:none}.tile b{font-size:20px}#mGol span,#mOpc span{font-size:14px}.cart dl{gap:11px}.cart dd{font-size:23px}.cart dt{font-size:13px}
 #over h1{font-size:34px}#over.res h1{font-size:40px}#oSub{font-size:17px}#over:not(.res) .lst{width:min(60vw,430px);display:grid;grid-template-columns:1fr 1fr}#over:not(.res) .lst button:first-child{grid-column:1/3}.tb{font-size:15px;padding:5px 12px}.tb b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}.boot::before{animation:none}}
 </style>
@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261228-013204"></script>
+<script src="som.js?v=20261228-014312"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261228-013204"></script>
+<script src="lutador3d.js?v=20261228-014312"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261228-013204'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261228-014312'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -412,8 +412,8 @@ const BROKE = { bracoE: 'BRAÇO ESQUERDO QUEBRADO!', bracoD: 'BRAÇO DIREITO QUE
 function hurtPart(def, part, dmg) {
   const before = def.parts[part];
   def.parts[part] = Math.max(0, def.parts[part] - dmg);
-  if (before > 0 && def.parts[part] <= 0 && part !== 'cabeca' && part !== 'tronco') { pop(W / 2, H * .5, BROKE[part], '#ff5a3a', 2, 40); snd('osso', def.x, { rev: .3, duck: .5 }); buzz([30, 40, 60]); }
-  if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; pop(popAt(def), H * .62, 'PERNAS BAMBAS!', '#ff8a6a', 1.4, 28); }
+  if (before > 0 && def.parts[part] <= 0 && part !== 'cabeca' && part !== 'tronco') { aviso('base', BROKE[part], '#ff5a3a', 2.2); snd('osso', def.x, { rev: .3, duck: .5 }); buzz([30, 40, 60]); }
+  if ((def.parts.pernaE <= 0 || def.parts.pernaD <= 0) && !def.legsOut) { def.legsOut = true; }
   def.stam = Math.min(def.stam, stamMax(def));
 }
 // o punho, cotovelo ou pé encostou? null = ainda não
@@ -451,6 +451,9 @@ function resolveHit(att, def, h, special, cp) {
     if (def.parts.cabeca <= 0 || def.parts.tronco <= 0) knock(def, att);
     return;
   }
+  const da = def.st === 'attack' && def.atk, contra = !!da && (da.special ? def.t < da.hits[da.hits.length - 1].t : def.t < da.st + da.ac && !(def.hitDone && da.pegou));
+  if (contra) { h = { ...h, dmg: Math.round(h.dmg * 1.4 * 10) / 10, hs: h.hs * 1.3, kb: h.kb * 1.15 }; att.stats.contras = (att.stats.contras || 0) + 1; att.sp = Math.min(100, att.sp + 6); }
+  if (att.atk) att.atk.pegou = 1;
   hurtPart(def, h.part, h.dmg);
   if (h.drain) def.stam = Math.max(0, def.stam - h.drain);
   setSt(def, 'hit'); def.stunT = h.hs; def.vx = dir * h.kb; def.atk = null; def.queued = null; def.hitPart = h.part.startsWith('perna') ? 'pernas' : h.part; def.restT = Math.min(def.restT, .2);
@@ -463,6 +466,7 @@ function resolveHit(att, def, h, special, cp) {
   if (G3.impact) G3.impact(def, clamp(h.dmg / 20, .45, 1.35), h.part.startsWith('perna') ? 'perna' : h.part, (opp === 'E') === (def.lead === 'L') ? 1 : -1, h.name === 'UPPERCUT', att, h.part, big); hitstop = big ? .12 : .05; shake = big ? 9 : 3; spark(sx, sy, big ? '#ff9a3a' : '#fff2a8', big ? 1.6 : 1);
   dmgText(def.x, sy - 40, h.dmg, h.part);
   def.squash = .2; def.sqPart = h.part; sweat(def, h.part, dir); crowdHype = Math.max(crowdHype, big ? 1 : .35);
+  if (contra) { pop(popAt(att), H * .36, 'CONTRA-ATAQUE!', '#ffcf3a', 1.1, 32); hitstop = Math.max(hitstop, .14); slowmo = Math.max(slowmo, .16); zoomKick = .09; spark(sx, sy, '#ff9a3a', 1.9); snd('parry', sx, { vol: .5, rev: .3 }); }
   if (big) { stars(sx, sy); zoomKick = .09; }
   if (att.ai && att.combo >= 3 && Math.random() < .3 && !att.say) att.say = { txt: pick(TAUNTS), t: 1.8 };
   if (def.parts.cabeca <= 0 || def.parts.tronco <= 0) knock(def, att);
@@ -474,10 +478,16 @@ function ko(def, att) {
   if (def.st === 'ko' && endT > 0) return;
   cineT = 2.2; SOM.play('gongo', { ui: 1, delay: .5, vol: .8 });
   if (def.st === 'down') { def.st = 'ko'; def.t = Math.max(def.t, 2); } else setSt(def, 'ko'); def.vx = Math.sign(def.x - att.x) * 380; slowmo = 1.2; endT = 2.6;
-  pop(W / 2, H * .36, 'FIM DE PAPO!', '#ff6a3a', 2.4, 72); crowdHype = 2;
+  aviso('topo', 'FIM DE PAPO!', '#ff6a3a', 2.4); crowdHype = 2;
 }
 function spark(x, y, col, k) { fx.push({ k: 'spark', x, y, col, t: .25, s: k, rot: Math.random() * 6 }); }
 function dmgText(x, y, n, part) { fx.push({ k: 'num', x: x + rnd(-20, 20), y, txt: Math.round(n * 10) + ' ' + PNAME[part], t: .9 }); }
+// lug: 'topo' = tarja por cima do relógio; 'base' = tarja centralizada embaixo
+function aviso(lug, txt, col, dur) { for (let i = pops.length - 1; i >= 0; i--) if (pops[i].lug === lug && lug === 'topo') pops.splice(i, 1); pops.push({ x: W / 2, y: 0, txt, col, t: dur, d: dur, size: 30, lug }); }
+function drawAviso(p, n) {
+  const age = p.d - p.t, a = Math.min(1, p.t / .25), e = 1 - Math.pow(1 - clamp(age / .2, 0, 1), 3), t = p.txt.replace(/!$/, ''), topo = p.lug === 'topo', h = topo ? 41 : 34, mx = topo ? W * .5 : W * .34; let sz = topo ? 31 : 22; ctx.save(); ctx.globalAlpha = a; ctx.font = sz + 'px ' + FB; let w = ctx.measureText(t).width; if (w > mx) { sz *= mx / w; w = mx; } const bw = (w + (topo ? 56 : 40)) * e, y = topo ? 7 : H - 12 - h - n * (h + 5), c = PCOL[p.col] || '#e5252a';
+  ctx.fillStyle = topo ? c : 'rgba(12,14,17,.92)'; ctx.fillRect(W / 2 - bw / 2, y, bw, h); if (topo) { ctx.fillStyle = 'rgba(12,14,17,.95)'; ctx.fillRect(W / 2 - bw / 2 + 5 * e, y, bw - 10 * e, h - 4); } else { ctx.fillStyle = c; ctx.fillRect(W / 2 - bw / 2, y, 5, h); }
+  ctx.beginPath(); ctx.rect(W / 2 - bw / 2, y, bw, h); ctx.clip(); ctx.font = sz + 'px ' + FB; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(t, W / 2 + (topo ? 0 : 2), y + (topo ? h - 4 : h) / 2 + sz * .37); ctx.restore(); }
 function pop(x, y, txt, col, dur, size, replace) {
   if (replace) for (let i = pops.length - 1; i >= 0; i--) if (pops[i].rep && Math.abs(pops[i].x - x) < 5) pops.splice(i, 1);
   pops.push({ x, y, txt, col, t: dur, d: dur, size, rep: replace });
@@ -1077,7 +1087,8 @@ function drawHUD() {
 }
 const PCOL = { '#7fd4ff': '#8fd4ff', '#5ad1ff': '#8fd4ff', '#3fd16a': '#5be08c', '#ffcf3a': AC1, '#fff': '#fff' };
 function drawPops() {
-  for (const p of pops) {
+  let nb = 0; for (const p of pops) {
+    if (p.lug) { drawAviso(p, p.lug === 'base' ? nb++ : 0); continue; }
     if (p.rep && / GOLPES!$/.test(p.txt)) continue;
     const age = p.d - p.t, a = Math.min(1, p.t / (p.d * .25)) * Math.min(1, age / .06 + .1), t = p.txt.replace(/!$/, ''); ctx.save(); ctx.globalAlpha = a;
     if (p.size >= 40) { let sz = Math.min(p.size, H * .19); ctx.font = sz + 'px ' + FB; const mw = ctx.measureText(t).width; if (mw > W * .86) sz *= W * .86 / mw; const e = 1 - Math.pow(1 - clamp(age / .22, 0, 1), 3), s = lerp(1.35, 1, e), y = p.y + sz * .1; ctx.translate(p.x, y); ctx.scale(s, s); sign(t, 0, 0, sz, '#fff'); ctx.fillStyle = PCOL[p.col] || '#ee3a34'; const w = Math.min(mw, W * .86) * e; ctx.fillRect(-w / 2, sz * .16, w, 5); }
@@ -1112,11 +1123,11 @@ function knock(def, att, kd) {
   hintT = 0;
   if (kd) { // knockdown: cai e levanta sozinho depois de 2 segundos, sem barra
     setSt(def, 'down'); def.kdUp = true; def.vx = Math.sign(def.x - att.x) * 320; def.atk = null; def.queued = null; slowmo = .3; crowdHype = 1.4; cineT = .7; SOM.play('nocaute', { ui: 1, vol: .55, duck: .5 });
-    pop(W / 2, H * .36, 'KNOCKDOWN!', '#ff6a3a', 1.6, 64); return;
+    aviso('topo', 'KNOCKDOWN!', '#ff6a3a', 1.8); return;
   }
   def.downs = (def.downs || 0) + 1;
   setSt(def, 'down'); SOM.play('nocaute', { ui: 1, duck: .8 }); buzz([60, 60, 120]); cineT = 1.7; def.vx = Math.sign(def.x - att.x) * 380; def.atk = null; def.queued = null; slowmo = .9; crowdHype = 1.6;
-  pop(W / 2, H * .36, def.parts.tronco <= 0 ? 'SEM AR!' : 'NOCAUTE!', '#ff6a3a', 1.6, 64);
+  aviso('topo', def.parts.tronco <= 0 ? 'SEM AR!' : 'NOCAUTE!', '#ff6a3a', 2);
   const d = def.downs;
   GU = { f: def, att, tries: 3, count: 10, pos: 0, dir: 1, speed: .75 + .45 * (d - 1), w: Math.max(.06, .26 - .065 * (d - 1)), c: rnd(.3, .7), wait: 1.3, aiT: rnd(1.2, 2.2), flash: 0, ok: 0 };
 }
@@ -1138,11 +1149,11 @@ function tryGetup(ok) {
     const f = g.f;
     for (const p of PARTS) { if (p !== 'cabeca' && p !== 'tronco' && f.parts[p] <= 0) continue; f.parts[p] = Math.min(PMAX[p], f.parts[p] + .3 * (PMAX[p] - f.parts[p])); }
     f.stam = stamMax(f) * .6; setSt(f, 'getup'); GU = null; SOM.play('forte', { ui: 1 }); crowdHype = 1.2;
-    pop(W / 2, H * .36, 'LEVANTOU!', '#3fd16a', 1.3, 56);
+    aviso('topo', 'LEVANTOU!', '#3fd16a', 1.4);
     const o = foe(f); o.vx = -o.face * 300; if (o.ai) { o.brain.hold = .8; } else if (!o.ai && Math.random() < .5) {}
   } else {
     g.tries--; g.flash = .45; g.c = rnd(.25, .75); SOM.play('uiVolta', { ui: 1 });
-    if (!g.f.ai) pop(W / 2, H * .3, 'ERROU!', '#ff6a3a', .7, 34, true);
+    if (!g.f.ai) aviso('topo', 'ERROU!', '#ff6a3a', .8);
     if (g.tries <= 0) getupFail();
   }
 }
@@ -1239,7 +1250,7 @@ function update(dt) {
   if (introT > 0) { introT -= dt; if (introT <= 0) { pop(W / 2, H * .42, 'BRIGA!', '#ffcf3a', 1.2, 64); SOM.play('gongo', { ui: 1 }); SOM.music('mus_luta'); crowdHype = 1; } return; }
   if (hitstop > 0) { hitstop -= dt; return; }
   $('bUp').style.display = GU && !GU.f.ai && GU.wait <= 0 ? 'block' : 'none';
-  if (GU) { let g2 = dt; if (slowmo > 0) { slowmo -= dt; g2 *= .35; } updGetup(dt); for (const f of [P, E]) { f.move = 0; updFighter(f, g2); } separate(); return; }
+  if (GU) { shake = GU.wait > 0 ? Math.max(0, shake - dt * 40) : 0; let g2 = dt; if (slowmo > 0) { slowmo -= dt; g2 *= .35; } updGetup(dt); for (const f of [P, E]) { f.move = 0; updFighter(f, g2); } separate(); return; }
   let gdt = dt; if (slowmo > 0) { slowmo -= dt; gdt *= .35; }
   if (hintT > 0) hintT -= dt;
   pollInput();
@@ -1376,7 +1387,7 @@ $('pause').addEventListener('click', togglePause);
 const SETA = (r) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" transform="rotate(' + r + ' 12 12)"/></svg>', PT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>';
 function openGolpes() {
   const row = (ic, n, d) => '<div>' + ic + n + '<small>' + d + '</small></div>'; if (volta !== 'pausa') { mode = 'menu'; }
-  $('gLista').innerHTML = '<h3>Socos fortes</h3><h3>Chutes fortes</h3>' + [[SETA(0), 'Superman', 'cabeça', 'Voadora', 'tronco'], [SETA(180), 'Cotovelada', 'cabeça, rápida', 'Chute giratório', 'tronco'], [SETA(-90), 'Uppercut', 'cabeça', 'Chute alto', 'cabeça'], [SETA(90), 'Soco no corpo', 'tira fôlego', 'Rasteira', 'pernas, sem defesa'], [PT, 'Direto forte', 'sem direção', 'Chute médio', 'sem direção']].map((r) => row(r[0], r[1], r[2]) + row(r[0], r[3], r[4])).join('') + '<h3>Movimento</h3><h3>Defesa</h3>' + row(PT, 'Golpe rápido', 'toque no botão') + row(PT, 'Defender', 'solte o direcional') + row(PT, 'Golpe forte', 'segure o botão') + row(PT, 'Aparar', 'pare na hora do golpe') + row(SETA(0), 'Avançar', 'dois toques pra frente') + row(SETA(180), 'Esquivar', 'dois toques pra trás') + row(SETA(0), 'Correr', 'segure pra frente') + row(PT, 'Provocar', 'enche o especial'); show('golpes');
+  $('gLista').innerHTML = '<h3>Socos fortes</h3><h3>Chutes fortes</h3>' + [[SETA(0), 'Superman', 'cabeça', 'Voadora', 'tronco'], [SETA(180), 'Cotovelada', 'cabeça, rápida', 'Chute giratório', 'tronco'], [SETA(-90), 'Uppercut', 'cabeça', 'Chute alto', 'cabeça'], [SETA(90), 'Soco no corpo', 'tira fôlego', 'Rasteira', 'pernas, sem defesa'], [PT, 'Direto forte', 'sem direção', 'Chute médio', 'sem direção']].map((r) => row(r[0], r[1], r[2]) + row(r[0], r[3], r[4])).join('') + '<h3>Movimento</h3><h3>Defesa</h3>' + row(PT, 'Golpe rápido', 'toque no botão') + row(PT, 'Defender', 'solte o direcional') + row(PT, 'Golpe forte', 'segure o botão') + row(PT, 'Aparar', 'pare na hora do golpe') + row(SETA(0), 'Avançar', 'dois toques pra frente') + row(SETA(180), 'Esquivar', 'dois toques pra trás') + row(SETA(0), 'Correr', 'segure pra frente') + row(PT, 'Provocar', 'enche o especial') + row(PT, 'Contra-ataque', 'no golpe dele: +40%'); show('golpes');
 }
 function openOpc() {
   if (volta !== 'pausa') mode = 'menu'; const L = $('oLista'); L.innerHTML = '';
