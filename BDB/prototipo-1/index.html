@@ -162,14 +162,14 @@ input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:44px;bac
 <button id="upd"></button>
 <div id="rot"><h1>Vire o celular</h1><p>O jogo é na horizontal.</p></div>
 
-<script src="som.js?v=20261227-231754"></script>
+<script src="som.js?v=20261227-233657"></script>
 <script src="three.min.js?v=171"></script>
-<script src="lutador3d.js?v=20261227-231754"></script>
+<script src="lutador3d.js?v=20261227-233657"></script>
 <script>
 'use strict';
 {
 // ================= base =================
-const APP_VER = '20261227-231754'; // muda a cada versão publicada (igual ao version.json)
+const APP_VER = '20261227-233657'; // muda a cada versão publicada (igual ao version.json)
 const G3 = window.G3 || { on: false, XD: {} }; // motor 3D (lutador3d.js); sem ele o jogo usa o desenho antigo
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
@@ -197,9 +197,9 @@ function snd(n, x, o = {}) { SOM.play(n, { ...o, x: x === undefined ? 0 : (x - c
 // ================= roupas =================
 const OPT = {
   pele: ['#f1c9a5', '#e0ac7e', '#c68a5a', '#8d5a36', '#5c3a22'],
-  cabelo: [['careca', 'Careca'], ['raspado', 'Máquina 1'], ['curto', 'Degradê'], ['topete', 'Topete'], ['cacheado', 'Cacheado'], ['black', 'Black'], ['tranca', 'Nagô'], ['dread', 'Dread'], ['moicano', 'Moicano'], ['rabo', 'Rabo']],
+  cabelo: [['careca', 'Careca'], ['raspado', 'Máquina 1'], ['curto', 'Degradê'], ['social', 'Social de lado'], ['topete', 'Topete'], ['pompadour', 'Pompadour'], ['franja', 'Franja curta'], ['tras', 'Pra trás'], ['moicano', 'Moicano'], ['mullet', 'Mullet'], ['cortina', 'Franja no meio'], ['cacheado', 'Cacheado'], ['black', 'Black'], ['tranca', 'Nagô'], ['dread', 'Dread'], ['rabo', 'Coque']],
   corCabelo: ['#1b1512', '#4a2c1a', '#8a5a32', '#d6b25e', '#ece0c2', '#b8b8b8', '#c8432b'],
-  rosto: [['nada', 'Sem barba'], ['porfazer', 'Por fazer'], ['barba', 'Barba cheia'], ['barbona', 'Barbona'], ['cavanhaque', 'Cavanhaque'], ['bigode', 'Bigode']],
+  rosto: [['nada', 'Sem barba'], ['porfazer', 'Por fazer'], ['curta', 'Barba curta'], ['barba', 'Barba cheia'], ['barbona', 'Lenhador'], ['cavanhaque', 'Cavanhaque'], ['ancora', 'Âncora'], ['contorno', 'Contorno'], ['bigode', 'Bigode'], ['ferradura', 'Ferradura'], ['costeleta', 'Costeletas']],
   cabeca: [['nada', 'Nada'], ['bone', 'Boné pra trás'], ['bandana', 'Bandana'], ['touca', 'Touca']],
   corCabeca: ['#1b1512', '#c8432b', '#2f6bd1', '#f3ead7', '#3f8a3a', '#ffcf3a'],
   cima: [['sem', 'Sem camisa'], ['regata', 'Regata'], ['camiseta', 'Camiseta'], ['time', 'Camisa de time'], ['rash', 'Rash guard'], ['moletom', 'Moletom']],

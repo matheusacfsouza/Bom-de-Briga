@@ -55,7 +55,7 @@ A/D anda, W/S cima/baixo pros golpes de direção (dois toques: avanço/esquiva,
 
 - Lutadores em 3D com corpo humano de verdade (pasta `corpo`): malha, pele, cabelos, roupas e tênis do MakeHuman/MPFB, pelo pacote HumanForge, licença CC0. O `lutador3d.js` veste, ilumina e anima (usa a biblioteca livre three.js, em `three.min.js`).
 - Socos e guarda usam captura de movimento de boxe da Carnegie Mellon University (mocap.cs.cmu.edu), de uso livre. Os chutes também partem de movimentos gravados da CMU. Superman e cotovelada são animados por código.
-- Cabelo e barba são fios em camadas; short, bermuda, calça, vale-tudo e rash guard são feitos em cima do próprio corpo.
+- 15 cabelos e 10 barbas: o contorno (testa, costeleta, orelha, bochecha e pescoço) é desenhado por pixel e o volume é feito de mechas. As peças de baixo: short, bermuda, calça, vale-tudo e rash guard são feitos em cima do próprio corpo.
 - Tatuagens (`corpo/tatu.webp`): leão, águia, asas e oriental, desenhos gerados no Canva.
 - Feridas aparecem no ponto em que o golpe encostou: vermelho, roxo, inchaço, corte e sangue. Somem quando começa outra luta.
 - Os cenários continuam sendo as imagens `fundo*.jpg`. O código põe por cima a luz, a profundidade, a chuva, a fumaça e os reflexos no chão.
